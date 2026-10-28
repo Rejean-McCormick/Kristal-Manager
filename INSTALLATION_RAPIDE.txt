@@ -1,0 +1,13 @@
+KRISTAL MANAGER — ANALYSE GLOBALE INTÉGRÉE
+
+1) Fermer Manager.
+2) Copier le dossier C:\mycode\Kristal\Kristal-Manager en sauvegarde.
+3) Décompresser l'archive COMPLETE à C:\mycode\Kristal\ en fusionnant le sous-dossier Kristal-Manager.
+   Ne pas supprimer l'ancien dossier : ses logos/icônes locaux peuvent ne pas exister dans cet instantané.
+4) Lancer C:\mycode\Kristal\Kristal-Manager\Launch-Kristal-Manager.cmd
+5) Vérifier C:\mycode\Kristal\locals puis cliquer « Analyse globale… ».
+6) Cliquer « Scanner et analyser les Kristals ».
+7) Le ZIP à me transmettre est dans Kristal-Manager\rapports\problemes-analyse-*.zip
+
+Tous les rapports et catalogues restent hors du dossier locals.
+Pour les détails, lire ANALYSE_GLOBALE_INTEGREE.md.
