@@ -122,7 +122,54 @@ def test_gui_global_center_runs(monkeypatch,tmp_path):
         assert panel.result and len(panel.entries)==1
         assert 'Kristals' in panel.status.get()
         assert len(panel.table.get_children())==1
+        assert str(panel.copy_all_button.cget('state'))=='normal'
+        assert str(panel.copy_selected_button.cget('state'))=='disabled'
+        panel._copy_all()
+        assert 'Kristal-Astronomy' in app.clipboard_get()
+        panel.table.selection_set(panel.table.get_children()[0])
+        panel._update_selection_buttons()
+        assert str(panel.copy_selected_button.cget('state'))=='normal'
+        panel._copy_selected()
+        selection=json.loads(app.clipboard_get())
+        assert selection['synthese_globale']['title']=='Kristal-Astronomy'
+        assert 'indices_detailles' in selection
         assert before==snapshot(root)
         assert Path(panel.result['problem_archive']).is_file()
     finally:
         app.destroy()
+
+
+def test_chatgpt_clipboard_summary_contains_all_entries_and_issues():
+    from kristal_manager.global_panel import format_chatgpt_summary
+    data = {
+        'source': r'C:\mycode\Kristal\locals', 'generated_at': '2026-10-28T17:00:00Z',
+        'verification_mode': 'inventory_only',
+        'counts': {'kristals': 2, 'blocker': 1, 'warning': 0, 'review': 1,
+                   'arketype_candidates': 1, 'unesco_micro_candidates': 1},
+        'entries': [
+            {'title': 'Kristal-Astronomy', 'state_ref': 'urn:kristal:astronomy:state',
+             'readiness': 'READY', 'content_status': 'observed', 'priority': 'review',
+             'proposed_arketype': 'ARK-02', 'proposed_unesco_domain': '2',
+             'proposed_unesco': '2.30', 'keywords': ['galaxie', 'étoile'], 'problems': []},
+            {'title': 'Kristal-Biology', 'state_ref': 'urn:kristal:biology:state',
+             'readiness': 'IDENTITY COLLISION', 'content_status': 'observed', 'priority': 'blocker',
+             'keywords': ['ADN'], 'problems': [
+                 {'code': 'IDENTITY_COLLISION', 'severity': 'blocker', 'detail': 'copie historique'}]},
+        ],
+        'limits': ['Aucune certification C1/C2/C3.'],
+    }
+    summary = format_chatgpt_summary(data)
+    assert '2 Kristals' in summary
+    assert 'Kristal-Astronomy' in summary and '2.30' in summary
+    assert 'Kristal-Biology' in summary and 'IDENTITY_COLLISION' in summary
+    assert 'galaxie' in summary and 'étoile' in summary
+    assert 'non validées' in summary and 'C1/C2/C3' in summary
+
+
+def test_unesco_parent_domain_always_matches_proposed_microthesaurus():
+    _,_,mt=get_references()
+    mixed=unesco_candidates(mt,[{'term':'population'},{'term':'biology'}],
+                            'Kristal-Biology','biologie des populations','population')
+    if mixed['status']=='candidates_to_review':
+        assert mixed['domain_candidates'][0]['domain_code']==mixed['candidates'][0]['domain_code']
+        assert mixed['independent_domain_candidates']

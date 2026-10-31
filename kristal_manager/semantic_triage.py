@@ -22,7 +22,7 @@ import sys
 import unicodedata
 
 ROOT=Path(__file__).resolve().parent / 'reference' / 'semantic'
-VERSION='0.2.0-manager-integrated'
+VERSION='0.2.1-manager-integrated'
 # Keywords here are exploratory *structural* signals, not an authoritative classifier.
 # Distinguish structural evidence from subject/domain words.
 ARK_SIGNALS={
@@ -254,11 +254,23 @@ def unesco_candidates(mt,keywords,title,descriptor,subjects):
      if len(domain_signals[code])<7:domain_signals[code].append({'where':field,'phrase':cue})
  for x in out:
   if x['score']>=4:domain_scores[x['domain_code']]+=min(6,x['score'])
- domain_candidates=[{'domain_code':d,'domain_label_en':domain_labels[d], 'score':v,
+ independent_domains=[{'domain_code':d,'domain_label_en':domain_labels[d], 'score':v,
                      'evidence':domain_signals[d]} for d,v in domain_scores.most_common(3) if v>=3]
  status='candidates_to_review' if out and out[0]['score']>=4 else 'insufficient_evidence'
- return {'status':status,'domain_candidates':domain_candidates,'candidates':out[:4], 'mapped':False,
-         'caveat':'Candidates from content words and pinned UNESCO microthesaurus labels; no endorsed taxonomy, accepted concept URI or canonical assertion.'}
+ # A microthesaurus has exactly one parent in the pinned UNESCO reference.
+ # Present its real parent alongside the micro code, never an unrelated
+ # independently scored domain (e.g. 2 / 4.35).
+ domain_candidates=independent_domains
+ if status=='candidates_to_review':
+  primary=out[0]
+  matching=next((x for x in independent_domains if x['domain_code']==primary['domain_code']),None)
+  domain_candidates=[matching or {'domain_code':primary['domain_code'],
+                     'domain_label_en':primary['domain_label_en'],
+                     'score':primary['score'],'evidence':[{'where':'microthesaurus_parent','phrase':primary['microthesaurus_code']}] }]
+  domain_candidates += [x for x in independent_domains if x['domain_code']!=primary['domain_code']][:2]
+ return {'status':status,'domain_candidates':domain_candidates,
+         'independent_domain_candidates':independent_domains,'candidates':out[:4], 'mapped':False,
+         'caveat':'Microthesaurus parent is pinned to UNESCO reference; competing broad domains remain visible as independent suggestions. No endorsed taxonomy, accepted concept URI or canonical assertion.'}
 
 def main(argv=None, *, quiet=False):
  p=argparse.ArgumentParser(description='Read-only batch triage from Kristal Manager content catalog (Arketype, keywords, UNESCO, diK).')
@@ -305,9 +317,14 @@ def main(argv=None, *, quiet=False):
   wissues=list(s.get('issues') or [])
   if a and a.get('state_ref')!=s.get('state_ref'):wissues.append('Audit state_ref differs from catalog state_ref')
   if a and a.get('unesco',{}).get('status')!='Not mapped':wissues.append('Existing UNESCO mapping must be reviewed before adopting new suggestions')
-  if s.get('content_status')!='observed':wissues.append('Catalog did not observe supported selected canonical graph: content inference limited')
-  if metrics.get('entities') and not metrics.get('entities_with_descriptive_labels'):
-   wissues.append('No descriptive KQ labels counted by catalog; diK lexical coverage may be limited or unknown')
+  # A legacy-v6 entity key is not a KQ identity. Never use the v11 KQ
+  # dictionary coverage gate against a registered historical v6 graph.
+  # The historical graph remains observed, but diK has NOT been qualified.
+  catalog_mode=s.get('mode')
+  if s.get('content_status') not in ('observed','native_observed'):
+   wissues.append('Catalog did not completely observe selected content: content inference limited')
+  if catalog_mode=='active_v11' and metrics.get('entities') and not metrics.get('entities_with_descriptive_labels'):
+   wissues.append('Active v11 graph lacks counted descriptive KQ labels: diK lexical coverage must be reviewed')
   report={
    'format':'kristal.manager-semantic-triage/0.1-prototype','generated_at':datetime.now(timezone.utc).isoformat(),
    'state_ref':s.get('state_ref'),'path':path,'title':s.get('title'),
@@ -325,7 +342,10 @@ def main(argv=None, *, quiet=False):
         'properties_with_descriptive_labels_reported':metrics.get('properties_with_descriptive_labels'),
         'entities_reported':metrics.get('entities'),'properties_reported':metrics.get('properties'),
         'accepted_external_equivalences_reported':metrics.get('wikidata_accepted_exact',None),
-        'status':'LEXICAL_REVIEW_NOT_SEMANTIC_VERIFICATION',
+        'status':('LEGACY_V6_DIK_NOT_EVALUATED' if catalog_mode=='registered_legacy_v6'
+                  else 'NATIVE_FORMAT_DIK_NOT_EVALUATED' if catalog_mode in ('unsupported','registered_native_embedded','registered_native_structured','registered_native_reference')
+                  else 'LEXICAL_REVIEW_NOT_SEMANTIC_VERIFICATION'),
+        'native_legacy_labels_observed':metrics.get('legacy_descriptive_labels_observed'),
         'rule':'No word-to-KQ/KP identity, new crosswalk, accepted exactMatch, translation or graph edit.'},
    'issues_to_review':wissues,
    'limitations':['Input is a selected-content catalog snapshot, not a fresh filesystem scan.',

@@ -55,7 +55,9 @@ def _summary_row(report: dict, record: dict, audit: dict, assessment: dict | Non
     if record.get('identity_collision'):
         problems.append({'severity': 'blocker', 'code': 'IDENTITY_COLLISION',
                          'detail': 'Identité partagée : examiner les archives/copies, ne rien supprimer automatiquement'})
-    if report['status']['content_status'] != 'observed':
+    # A native-observed contract can be valid without conforming to a KQ/KP graph.
+    # It is a review item, not a reader failure or a Framework qualification.
+    if report['status']['content_status'] not in ('observed', 'native_observed'):
         problems.append({'severity': 'warning', 'code': 'CONTENT_NOT_OBSERVED',
                          'detail': report['status']['content_status'] or 'unknown'})
     for issue in report['issues_to_review']:
@@ -73,6 +75,8 @@ def _summary_row(report: dict, record: dict, audit: dict, assessment: dict | Non
     # Unmapped taxonomy and an uncertain structural hypothesis are pending review,
     # not proof of technical non-conformity.
     reviews = []
+    if report['status']['content_status'] == 'native_observed':
+        reviews.append('Contrat natif reconnu; contenu sémantique KQ/KP et conformité Framework non évalués')
     if audit.get('unesco', {}).get('status') == 'Not mapped':
         reviews.append('UNESCO non déclaré — examiner les propositions')
     if ark['status'] != 'candidate_to_review':
@@ -230,16 +234,29 @@ def analyze_all(source: str | Path, *, update_catalogue: bool = True,
             # A reused catalog may have stale paths; don't pretend a source was observed.
             current = {'readiness': 'NOT_IN_CURRENT_INVENTORY', 'state_ref': rec.get('state_ref')}
         items.append(_summary_row(rec, current, audit_by_path.get(key, {}), checks.get(key)))
+    # REGISTRE-REVUE-2026-10-30 : avis historiques séparés des tests actuels.
+    from .review_registry import annotate_entries
+    review_summary = annotate_entries(items, source=root)
     priorities = Counter(item['priority'] for item in items)
+    reading = Counter(item.get('content_status') for item in items)
     result = {'format': FORMAT, 'generated_at': datetime.now(timezone.utc).isoformat(),
               'source': str(root), 'catalogue': str(database), 'catalog_stats': catalog_stats,
               'semantic_reports': str(semdir), 'verification_mode': 'local_integrity' if verify_locally else 'inventory_only',
               'counts': {'kristals': len(items), **{k:priorities.get(k, 0) for k in ('blocker', 'warning', 'review', 'info')},
+                         'graph_content_observed': reading.get('observed', 0),
+                         'native_contract_observed': reading.get('native_observed', 0),
+                         'content_partial': reading.get('partial', 0),
+                         'content_unsupported': reading.get('unsupported', 0),
+                         'content_error': reading.get('error', 0),
+                         'registered_review_matched': review_summary.get('matched', 0),
                          'arketype_candidates': sum(r['arketype_inference']['status']=='candidate_to_review' for r in details),
                          'unesco_micro_candidates': sum(r['unesco_proposal']['status']=='candidates_to_review' for r in details),
                          'unesco_domain_candidates': sum(bool(r['unesco_proposal']['domain_candidates']) for r in details)},
+              'review_registry': review_summary,
               'entries': items,
-              'limits': ['Scores UNESCO et Arketype = propositions non canoniques.',
+              'limits': ['Contrat natif reconnu = structure/contrat observés, pas contenu sémantique intégral validé.',
+                         'Santé technique, lecture canonique et classification humaine sont trois évaluations distinctes.',
+                         'Scores UNESCO et Arketype = propositions non canoniques.',
                          'diK = observations lexicales; aucun contrat de normalisation d’identités n’est exécuté.',
                          'Sans KristalDiag et Framework externe, aucune certification C1/C2/C3.',
                          'Les anomalies détectées ne prouvent pas à elles seules une non-conformité.']}

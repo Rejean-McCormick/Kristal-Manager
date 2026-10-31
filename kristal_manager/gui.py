@@ -1460,7 +1460,7 @@ class ManagerWindow(tk.Tk):
             'LIMITS\n'
             'READY is a local structural status, not Framework conformance.\n'
             'Local verification and KristalDiag do not establish publication, access grants, or V11 certification.\n'
-            'No GitHub publishing is performed by the Manager.'
+            'No git add, commit, push, or GitHub publishing is performed by the Manager.'
         )
         window = tk.Toplevel(self)
         window.title('Help — workflows and limitations')
@@ -1477,7 +1477,7 @@ class ManagerWindow(tk.Tk):
     def show_limits(self):
         messagebox.showinfo('Kristal Manager — limitations',
             'Local inventory and diagnostics application.\n\n'
-            'No GitHub publication or activation.\n'
+            'No Git commits, Git push, GitHub publication or activation.\n'
             'Local verification only covers registered sources.\n'
             'State commitments require a compatible Framework reference to be verified.\n'
             'Framework V11 conformance still requires independent qualification.', parent=self)

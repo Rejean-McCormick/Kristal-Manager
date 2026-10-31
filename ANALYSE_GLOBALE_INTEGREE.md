@@ -17,7 +17,7 @@
 - `Kristal-Manager\rapports\analyse-AAAAMMJJ-HHMMSS-xxxxxx\` : rapport daté ; un nouveau dossier à chaque exécution.
 - `Kristal-Manager\rapports\problemes-analyse-AAAAMMJJ-HHMMSS-xxxxxx.zip` : preuves individuelles des observations avec avertissement/bloqueur, audit UNESCO et plan de correction, **sans les Kristals sources**.
 
-La fenêtre permet d'ouvrir le rapport HTML, de lire les détails d'un Kristal et d'obtenir le chemin du ZIP à transmettre avec le Kristal concerné. Les rapports contiennent des chemins locaux, éventuellement des sujets et mots-clés : **les relire avant tout partage**.
+La fenêtre permet **Copier résultats pour ChatGPT** (résumé de tous les Kristals, états, mots-clés, propositions et anomalies), **Copier Kristal sélectionné** (JSON avec preuves détaillées) et, dans une fiche ouverte par double-clic, **Copier ces détails**. Puis faire `Ctrl+V` dans ChatGPT. Aucun compte ni transfert automatique n’est effectué. Le ZIP reste disponible pour les preuves intégrales. Les rapports contiennent des chemins locaux, éventuellement des sujets et mots-clés : **les relire avant tout partage**.
 
 ## Ce que cette version sait faire
 
@@ -30,6 +30,10 @@ La fenêtre permet d'ouvrir le rapport HTML, de lire les détails d'un Kristal e
 - En option, vérifier localement l'intégrité des sources Discovery enregistrées, avec 4 travailleurs maximum.
 - Préparer un **plan de corrections** non exécutable et exporter les observations problématiques en ZIP.
 - Accéder à l'outil de **normalisation des noms en lot**, déjà présent dans le Manager, avec aperçu et sauvegarde obligatoire.
+
+## Fonctionnement local uniquement
+
+Aucune opération Git/GitHub n'est lancée par ce Manager. Le script historique `GitSink.bat` est désactivé et ne peut plus pousser. Les dossiers dérivés `catalogue/` et `rapports/` sont ignorés pour les **nouveaux fichiers Git non suivis**. Un fichier déjà ajouté à Git n'est pas désindexé automatiquement par la mise à jour. La gestion Git se fait séparément, manuellement.
 
 ## Limites et précautions
 
