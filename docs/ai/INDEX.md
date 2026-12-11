@@ -35,3 +35,9 @@
 ## Procédure opérationnelle proposée (lot 04)
 
 - [`OPERATIONS.md`](OPERATIONS.md) — parcours concret et points de contrôle à vérifier avant tout effet.
+
+<!-- operations-documentary-03-20261211:begin -->
+## Organisation-operations — candidate review route (2026-12-11)
+
+Read [migration-sauvegardes-et-retention.md](../04-donnees/migration-sauvegardes-et-retention.md). Réutiliser les archives locales vérifiées; conserver les responsabilités de rétention et de reprise chez les propriétaires. This is a documentary design, not an adopted contract or new qualified capability.
+<!-- operations-documentary-03-20261211:end -->

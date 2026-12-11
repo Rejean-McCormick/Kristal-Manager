@@ -31,3 +31,13 @@ Vérifier `integrity_check=ok`, nombre de workspaces, observations par `kind/pro
 ## Retour arrière
 
 Revenir au code précédent et restaurer la DB sauvegardée en bloc (avec ses journaux SQLite cohérents), ne pas tenter de supprimer au hasard des lignes d'historique. Documenter la procédure Windows dans [incidents](../07-exploitation/incidents-et-retour-arriere.md).
+
+<!-- operations-documentary-03-20261211:begin -->
+## Organisation-operations — conservation privée candidate (2026-12-11)
+
+Cette section est une proposition distincte de la sauvegarde SQLite du Manager. La rétention des canons reste hors de la politique de rétention du Manager. Orgo et Konnaxion restent propriétaires de leurs états opérationnels et de leur politique de reprise. Le Manager peut administrer les archives Kristal autorisées, non piloter une restauration de base métier ni acquérir la propriété des références externes.
+
+Réutiliser d'abord [le handoff C3](../ai/C3_FOUNDATIONS_HANDOFF.md) : `verified_local_archive` vérifie les chemins et empreintes d'un workspace dans une nouvelle archive locale, après arrêt des écrivains, hors collection active. Son rapport `.verification.json` ne prouve ni la disponibilité des dépendances externes, ni une restauration PostgreSQL, ni la cohérence des écritures métier. Un Backup Set référencé reste distinct de l'archive du workspace. Ne pas réactiver les anciens backends distants, publier, déplacer, supprimer, importer ou migrer automatiquement. Les rapports et identifiants sensibles restent privés.
+
+À définir avec les propriétaires : périmètre, stockage protégé hors code et collection publique, politique de clés/ACL, quota, rétention, sauvegarde hors domaine de panne, inventaire des références épinglées et preuve de disponibilité. Aucun nouvel emplacement canonique ou cycle de suppression n'est adopté ici. La conservation du dernier point vérifié ne doit pas être compromise par un nouvel échec; la suppression d'une sauvegarde référencée exige une politique autorisée et une disponibilité déclarée honnêtement. Avant qualification : archive sur fixture, refus des chemins non sûrs, corruption, contenu absent, interruption, références indisponibles et restauration de l'archive dans une nouvelle destination; la restauration métier et l'activation sont des tests et décisions distincts du propriétaire.
+<!-- operations-documentary-03-20261211:end -->
