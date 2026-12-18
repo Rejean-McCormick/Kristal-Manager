@@ -24,3 +24,10 @@
 - Ne pas copier de secrets, données privées, rapports de maturité ou sauvegardes dans un ZIP public.
 - Exécuter tout diagnostic, synchronisation ou publication **seulement après décision explicite**; préserver les rapports existants.
 - Le Framework v11 demeure **facultatif et non bloquant** pour Doc Server.
+
+
+## Parcours fédéré actuel
+1. Observer le registre via `python -m kristal_manager github-federation status` et choisir explicitement les slugs.
+2. Préparer des candidats Kit privés, par destination. Poser les identités hôtes avec Bootstrap avant toute copie.
+3. Générer les documents privés via `python -m kristal_manager.github_federation_docs generate --out <nouveau-dossier-prive>`; ne pas les appliquer avant la pose Bootstrap et régénérer si HEAD change.
+4. Pour toute copie ou pose documentaire, revoir les empreintes et confirmer le plan; aucun push automatique. Voir [le guide fédéré](../GITHUB_FEDERATION_MANAGER.md) et [la procédure documentaire](../FEDERATED_DOCUMENTATION.md).

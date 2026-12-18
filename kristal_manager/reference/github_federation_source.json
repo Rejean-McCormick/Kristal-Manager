@@ -1,0 +1,2047 @@
+{
+  "format": "koa.manager.github-federation-source/1.0",
+  "repository": "Rejean-McCormick/kristal-public",
+  "revision": "e1ff7897d6db591e0bde1a3311ad34a5fd91d4d5",
+  "index": {
+    "format": "kristal.github-collection-index/1.0",
+    "kristals": [
+      {
+        "entrypoint": "kristals/accounting/AI_START_HERE.md",
+        "file_count": 33,
+        "materialization_object_count": 8,
+        "path": "kristals/accounting",
+        "slug": "accounting",
+        "state_logical_commitment": {
+          "digest": "sha256:5453336ee188d670da638c0afd1c86a6e7ea7b36df75fe58322bcfacfa4f2a3a",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:accounting:state",
+        "surface_digest": "sha256:8a69da443e6a2cba3cd5e06b0f08a6c94ddff3d05b44f5612758055bcadc2a6a",
+        "title": "Accounting",
+        "total_bytes": 86912
+      },
+      {
+        "entrypoint": "kristals/aerospace/AI_START_HERE.md",
+        "file_count": 112,
+        "materialization_object_count": 10,
+        "path": "kristals/aerospace",
+        "slug": "aerospace",
+        "state_logical_commitment": {
+          "digest": "sha256:5a78f43c4872f7c0bb088576bdde14eded0ea469f4c61d97582b1a2c92dd9269",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:aerospace:state",
+        "surface_digest": "sha256:81b4de0450616394ba983fd7bf60d3079f691c76b37b55af5cac37036c2b7883",
+        "title": "Aerospace",
+        "total_bytes": 8032047
+      },
+      {
+        "entrypoint": "kristals/aging/AI_START_HERE.md",
+        "file_count": 31,
+        "materialization_object_count": 32,
+        "path": "kristals/aging",
+        "slug": "aging",
+        "state_logical_commitment": {
+          "digest": "sha256:b3a52020a6774ff8d58615d11366ec994d8d81aa8f3519500c959cf285b91903",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:aging:state",
+        "surface_digest": "sha256:ac7c9682a4f543b6749bbf2cfbe3d6ed46adb3963a6cc012157728c2abeab169",
+        "title": "Aging",
+        "total_bytes": 125578
+      },
+      {
+        "entrypoint": "kristals/agriculture/AI_START_HERE.md",
+        "file_count": 78,
+        "materialization_object_count": 3,
+        "path": "kristals/agriculture",
+        "slug": "agriculture",
+        "state_logical_commitment": {
+          "digest": "sha256:049709d16591cf411509d71f4d4e60dece5e5df2abb0a6e20e99054c132bba2c",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:agriculture:state",
+        "surface_digest": "sha256:ff8a70af2d982366e92ed77d5511ea9a0d5f8a16b70a88a3089f2aafaf063812",
+        "title": "Agriculture",
+        "total_bytes": 3148563
+      },
+      {
+        "entrypoint": "kristals/ai/AI_START_HERE.md",
+        "file_count": 98,
+        "materialization_object_count": 3,
+        "path": "kristals/ai",
+        "slug": "ai",
+        "state_logical_commitment": {
+          "digest": "sha256:9745f6d4c149f939efc4116c0cc8ca8e09ebf1294cf82012b194b8035e985d8a",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:ai:state",
+        "surface_digest": "sha256:2aefee04be8271e4aed80d5fef8d239d53ce0bc0ddb46fde4119635214ea9df8",
+        "title": "AI",
+        "total_bytes": 6392137
+      },
+      {
+        "entrypoint": "kristals/anthropology/AI_START_HERE.md",
+        "file_count": 74,
+        "materialization_object_count": 2,
+        "path": "kristals/anthropology",
+        "slug": "anthropology",
+        "state_logical_commitment": {
+          "digest": "sha256:295dda54df336245779cf88a8649f048a3bfd3e3756bca08ce7821d47d21c9f6",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:anthropology:state",
+        "surface_digest": "sha256:125793edcc195430169144d1e612b04047eb979df0b75b67fde5c10e48e86d76",
+        "title": "Anthropology",
+        "total_bytes": 1152044
+      },
+      {
+        "entrypoint": "kristals/architecture/AI_START_HERE.md",
+        "file_count": 78,
+        "materialization_object_count": 3,
+        "path": "kristals/architecture",
+        "slug": "architecture",
+        "state_logical_commitment": {
+          "digest": "sha256:09d7e283f66c5c414f8a345c8c14329f68c2348587998f1343771bb394ab33b1",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:architecture:state",
+        "surface_digest": "sha256:92693df91c7906bd8ab0bb25940fc5b0b18b5e0891be6670df212c5efcb48d15",
+        "title": "Architecture",
+        "total_bytes": 2826809
+      },
+      {
+        "entrypoint": "kristals/astronomy/AI_START_HERE.md",
+        "file_count": 55,
+        "materialization_object_count": 9,
+        "path": "kristals/astronomy",
+        "slug": "astronomy",
+        "state_logical_commitment": {
+          "digest": "sha256:ca38ce41bcc7a5e817c4129686e72119980d962d1f7097bcd76b49813c82db17",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:astronomy:state",
+        "surface_digest": "sha256:be2d1d22d57ceee374db2a11610c903ccd3eda409b326011f25d7774fd60826d",
+        "title": "Astronomy",
+        "total_bytes": 10992239
+      },
+      {
+        "entrypoint": "kristals/atmosphere/AI_START_HERE.md",
+        "file_count": 98,
+        "materialization_object_count": 3,
+        "path": "kristals/atmosphere",
+        "slug": "atmosphere",
+        "state_logical_commitment": {
+          "digest": "sha256:eb52a5179f6aafa0f0aa32bdb0f8b95d2762dae5edfa7b1683463f85d4d4f3d9",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:atmosphere:state",
+        "surface_digest": "sha256:e228851410b1deaf500782f66bfcf49470cc8a6bc67ff9e296ec5ba57502af2f",
+        "title": "Atmosphere",
+        "total_bytes": 5301109
+      },
+      {
+        "entrypoint": "kristals/bible/AI_START_HERE.md",
+        "file_count": 74,
+        "materialization_object_count": 34,
+        "path": "kristals/bible",
+        "slug": "bible",
+        "state_logical_commitment": {
+          "digest": "sha256:86f33ee3941aed8bd742e43d12264dec69f0ec0a9230b692c67b9a7a3432f66b",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:bible:state",
+        "surface_digest": "sha256:d2b967e87dac93946c3c13b575f9220ddcc3e16ffa407360c80485c8430901e9",
+        "title": "Bible",
+        "total_bytes": 22138257
+      },
+      {
+        "entrypoint": "kristals/biodiversity/AI_START_HERE.md",
+        "file_count": 49,
+        "materialization_object_count": 0,
+        "path": "kristals/biodiversity",
+        "slug": "biodiversity",
+        "state_logical_commitment": {
+          "digest": "sha256:3c42470f5064e3d1fe873b470b91c37ecb93367a3a1914fd8fbfa1d2d594d115",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:biodiversity",
+        "surface_digest": "sha256:a3b58c07a574ac77eb302f258fcd0ee75970457a66df1d06d03237f726295a0c",
+        "title": "Biodiversity",
+        "total_bytes": 2946520
+      },
+      {
+        "entrypoint": "kristals/biology/AI_START_HERE.md",
+        "file_count": 72,
+        "materialization_object_count": 0,
+        "path": "kristals/biology",
+        "slug": "biology",
+        "state_logical_commitment": {
+          "digest": "sha256:920e39ac5c26521b4f18362a911a5c8ba5a916620fce5f62a2aa0990398fa31c",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:biology",
+        "surface_digest": "sha256:be3cb3a25278a549b21b68d9dde28516b92c596df06fce19a2de6a8404cdf678",
+        "title": "Biology",
+        "total_bytes": 3579698
+      },
+      {
+        "entrypoint": "kristals/botany/AI_START_HERE.md",
+        "file_count": 27,
+        "materialization_object_count": 0,
+        "path": "kristals/botany",
+        "slug": "botany",
+        "state_logical_commitment": {
+          "digest": "sha256:1e333720f36104ab8f7b1e375ea336f384ed4f19664f602f8f3dc183992757e2",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:botany",
+        "surface_digest": "sha256:b68fac3c90684ed1368bbf1ad687f9c9450168c61527e92feb5fff9a81127aad",
+        "title": "Botany",
+        "total_bytes": 362088
+      },
+      {
+        "entrypoint": "kristals/cartography/AI_START_HERE.md",
+        "file_count": 80,
+        "materialization_object_count": 0,
+        "path": "kristals/cartography",
+        "slug": "cartography",
+        "state_logical_commitment": {
+          "digest": "sha256:173bf3dc7ceefb0cfc674bae53ad74392999128bd38d6a306899a4218a6ea40c",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:cartography",
+        "surface_digest": "sha256:98f404ca6183112dfe08ddcaf3f644b396ab1bbdcc769d90889291ffb5b30e0c",
+        "title": "Cartography",
+        "total_bytes": 4913483
+      },
+      {
+        "entrypoint": "kristals/catho/AI_START_HERE.md",
+        "file_count": 326,
+        "materialization_object_count": 0,
+        "path": "kristals/catho",
+        "slug": "catho",
+        "state_logical_commitment": {
+          "digest": "sha256:f0769f86b8bb05ae41d7380094c9ebdfabb6fabdce6cde598f6f9abb7ea51718",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:catho",
+        "surface_digest": "sha256:54161931a058300560236741901aeba27cf40cd566b5edb3af386486de199cd9",
+        "title": "Catho",
+        "total_bytes": 67887085
+      },
+      {
+        "entrypoint": "kristals/chemistry/AI_START_HERE.md",
+        "file_count": 49,
+        "materialization_object_count": 0,
+        "path": "kristals/chemistry",
+        "slug": "chemistry",
+        "state_logical_commitment": {
+          "digest": "sha256:2aaec70df77b0c6c5ce92c923e1708fcb70255bd457c33d0fdb717cde88963f0",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:chemistry",
+        "surface_digest": "sha256:6defa7adc7cc60ad77cee08ce45e5d039d48358a4c137794b42b14ec5f1830a8",
+        "title": "Chemistry",
+        "total_bytes": 55972052
+      },
+      {
+        "entrypoint": "kristals/civilengineering/AI_START_HERE.md",
+        "file_count": 27,
+        "materialization_object_count": 0,
+        "path": "kristals/civilengineering",
+        "slug": "civilengineering",
+        "state_logical_commitment": {
+          "digest": "sha256:c7c8ae8ab00abd528514c04908214521cd907319bf08a5b7fd4b04618df64434",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:civilengineering",
+        "surface_digest": "sha256:2efa0ea426aa629e6f3d02a5f1a68aa00ca5f03edb331b911ab5ce49bf115da3",
+        "title": "CivilEngineering",
+        "total_bytes": 420213
+      },
+      {
+        "entrypoint": "kristals/climate/AI_START_HERE.md",
+        "file_count": 91,
+        "materialization_object_count": 0,
+        "path": "kristals/climate",
+        "slug": "climate",
+        "state_logical_commitment": {
+          "digest": "sha256:9fb8bc3743ad960ea2ef0c9f0a2ab709d4692b660f7397bd91623876966b5cb3",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:climate",
+        "surface_digest": "sha256:6e173ad60e49bcee7ad43f40b35600500db7470a45f4b0e8551d009befaa63ef",
+        "title": "Climate",
+        "total_bytes": 2812267
+      },
+      {
+        "entrypoint": "kristals/computing/AI_START_HERE.md",
+        "file_count": 72,
+        "materialization_object_count": 0,
+        "path": "kristals/computing",
+        "slug": "computing",
+        "state_logical_commitment": {
+          "digest": "sha256:26253cb79b01cbbdb6d71fb3fdc7f961883e340f0b0d33c510887a914f327c77",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:computing",
+        "surface_digest": "sha256:fef967eb0fdb2acf289a1adc612c03c74840465ba97c1df988d5e5802ae55a3d",
+        "title": "Computing",
+        "total_bytes": 3120009
+      },
+      {
+        "entrypoint": "kristals/controlsystems/AI_START_HERE.md",
+        "file_count": 27,
+        "materialization_object_count": 0,
+        "path": "kristals/controlsystems",
+        "slug": "controlsystems",
+        "state_logical_commitment": {
+          "digest": "sha256:bbed949bcdefddcf6b9ceba55a2d6588ed3015fe9d9078c5614bee2a4d9287f7",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:controlsystems",
+        "surface_digest": "sha256:bd8c087de27e48bf040c7dae1dfa6401dc04fec7e86e8c0b09559cf46bf275c3",
+        "title": "ControlSystems",
+        "total_bytes": 423380
+      },
+      {
+        "entrypoint": "kristals/cosmology/AI_START_HERE.md",
+        "file_count": 71,
+        "materialization_object_count": 0,
+        "path": "kristals/cosmology",
+        "slug": "cosmology",
+        "state_logical_commitment": {
+          "digest": "sha256:107c8c2cbcc7c0eb45ded1a10d18d083c610ef1592c0db64454d7d9369b3d34e",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:cosmology",
+        "surface_digest": "sha256:b96ffb8caf8a5088c33ba29402cfe8440be5aa173b55dace41c3176283420b27",
+        "title": "Cosmology",
+        "total_bytes": 3080512
+      },
+      {
+        "entrypoint": "kristals/craft/AI_START_HERE.md",
+        "file_count": 27,
+        "materialization_object_count": 0,
+        "path": "kristals/craft",
+        "slug": "craft",
+        "state_logical_commitment": {
+          "digest": "sha256:92fbb598e2452b02b0bcec5df97e352be44e899bed1f713c428d72775d49c8d5",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:craft",
+        "surface_digest": "sha256:08077f253abfd241e56b757fb9bfd8d1861ecbf29081cc37d5b59647254e1305",
+        "title": "Craft",
+        "total_bytes": 858749
+      },
+      {
+        "entrypoint": "kristals/cybersecurity/AI_START_HERE.md",
+        "file_count": 26,
+        "materialization_object_count": 0,
+        "path": "kristals/cybersecurity",
+        "slug": "cybersecurity",
+        "state_logical_commitment": {
+          "digest": "sha256:ce349a4ad4d44b2f71f5d91294ae3f55e1a3a677941c3ec6cb57560a2e60292d",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:cybersecurity",
+        "surface_digest": "sha256:8d71fa1ae1959c7e32ef488fc51b6b17c6404c38ad2a1be101392c278adf8d46",
+        "title": "Cybersecurity",
+        "total_bytes": 929539
+      },
+      {
+        "entrypoint": "kristals/data/AI_START_HERE.md",
+        "file_count": 26,
+        "materialization_object_count": 0,
+        "path": "kristals/data",
+        "slug": "data",
+        "state_logical_commitment": {
+          "digest": "sha256:23d13957637969863189939ddfed65515da7587c890da028c1a74f8fb3836469",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:data",
+        "surface_digest": "sha256:26e3c579b3a0bf03e16f9c8a53bbf3aaad8759d7aac3136c3734f87874d165f6",
+        "title": "Data",
+        "total_bytes": 747884
+      },
+      {
+        "entrypoint": "kristals/demography/AI_START_HERE.md",
+        "file_count": 33,
+        "materialization_object_count": 0,
+        "path": "kristals/demography",
+        "slug": "demography",
+        "state_logical_commitment": {
+          "digest": "sha256:68ccf60bbd27d024864bb3f948126f9d3efd14d998a0d88b5e153cc5fd42f019",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:demography",
+        "surface_digest": "sha256:378f4f571c34230705e7203cbc5d59ad3adec5ea4f018164c388e2f2d0060204",
+        "title": "Demography",
+        "total_bytes": 1221051
+      },
+      {
+        "entrypoint": "kristals/design/AI_START_HERE.md",
+        "file_count": 26,
+        "materialization_object_count": 0,
+        "path": "kristals/design",
+        "slug": "design",
+        "state_logical_commitment": {
+          "digest": "sha256:45b1c8fa68e71451468b9bb2e30350d1570e0fcf81849f92a76218c6c3e5e8a2",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:design",
+        "surface_digest": "sha256:b709099a960b5baa58f6b74e7f9b7446426059fa1814bf583cdd9920bbee3db8",
+        "title": "Design",
+        "total_bytes": 610489
+      },
+      {
+        "entrypoint": "kristals/development/AI_START_HERE.md",
+        "file_count": 26,
+        "materialization_object_count": 0,
+        "path": "kristals/development",
+        "slug": "development",
+        "state_logical_commitment": {
+          "digest": "sha256:7ec525b058e256bb235c645c29bc6303159408a5e920e64d798c55d487e31f2d",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:development",
+        "surface_digest": "sha256:5f8429b890802c0559b018cdba29f0c38d36969d3f422a41fdcd5c9111dd5aa3",
+        "title": "Development",
+        "total_bytes": 651790
+      },
+      {
+        "entrypoint": "kristals/disasters/AI_START_HERE.md",
+        "file_count": 90,
+        "materialization_object_count": 0,
+        "path": "kristals/disasters",
+        "slug": "disasters",
+        "state_logical_commitment": {
+          "digest": "sha256:6b8836441f7d9d7205d66c8f9974f6376d4a33b44d891297eaa536a4eb82658c",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:disasters",
+        "surface_digest": "sha256:4cd2cda70c7ebc01f50e6b652917490b2aefee35c77778802277b53371427f71",
+        "title": "Disasters",
+        "total_bytes": 3786417
+      },
+      {
+        "entrypoint": "kristals/droit-international-global/AI_START_HERE.md",
+        "file_count": 26,
+        "materialization_object_count": 0,
+        "path": "kristals/droit-international-global",
+        "slug": "droit-international-global",
+        "state_logical_commitment": {
+          "digest": "sha256:84d79fa1357a31d282ae5aafd639f752d3183bb26a426bfd9b64c5de0f1759ad",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:droit-international-global",
+        "surface_digest": "sha256:89c5f30b3046669552a2059a4dee915b06d4481133e99bf05bb0bd4e32f59f03",
+        "title": "Droit-International-Global",
+        "total_bytes": 206273
+      },
+      {
+        "entrypoint": "kristals/earth/AI_START_HERE.md",
+        "file_count": 71,
+        "materialization_object_count": 0,
+        "path": "kristals/earth",
+        "slug": "earth",
+        "state_logical_commitment": {
+          "digest": "sha256:af965e846fac6c456b7fa6735de8322196754b48c7a68095656a9ff1fcc01c12",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:earth",
+        "surface_digest": "sha256:ec0efa99d08adedb196fa828bae189c7178c8a87424c5ad0774996fade985873",
+        "title": "Earth",
+        "total_bytes": 2137428
+      },
+      {
+        "entrypoint": "kristals/ecology/AI_START_HERE.md",
+        "file_count": 71,
+        "materialization_object_count": 0,
+        "path": "kristals/ecology",
+        "slug": "ecology",
+        "state_logical_commitment": {
+          "digest": "sha256:bc9693f24a89fe4d07be720f5f4bba6a1f404b46dc2bb7082ef07021440243ab",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:kristal-ecology",
+        "surface_digest": "sha256:48d40ee09aa397268b8ad15820bb39b39967fb3cb31e013b20a076ae2999fe66",
+        "title": "Ecology",
+        "total_bytes": 2938502
+      },
+      {
+        "entrypoint": "kristals/economics/AI_START_HERE.md",
+        "file_count": 71,
+        "materialization_object_count": 0,
+        "path": "kristals/economics",
+        "slug": "economics",
+        "state_logical_commitment": {
+          "digest": "sha256:f7ebb5e17bad621e0d7287fe168545cb1c1dbb00333ac678e0bfb914a9aa0034",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:kristal-economics",
+        "surface_digest": "sha256:4aceddd7b878632657d0746f853e27cde4b110588d38262b535a6605434d8e83",
+        "title": "Economics",
+        "total_bytes": 2106991
+      },
+      {
+        "entrypoint": "kristals/education/AI_START_HERE.md",
+        "file_count": 26,
+        "materialization_object_count": 0,
+        "path": "kristals/education",
+        "slug": "education",
+        "state_logical_commitment": {
+          "digest": "sha256:5fcde752fe96e4564e2ac316bd02a1655e5e87ce12f51a15d0c1cb355bbea3f3",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:kristal-education",
+        "surface_digest": "sha256:2415eae2fb6b4b94e8adf5d119ee68efa752a4de431da19977ea4b2e2f87f919",
+        "title": "Education",
+        "total_bytes": 562625
+      },
+      {
+        "entrypoint": "kristals/electricalengineering/AI_START_HERE.md",
+        "file_count": 26,
+        "materialization_object_count": 0,
+        "path": "kristals/electricalengineering",
+        "slug": "electricalengineering",
+        "state_logical_commitment": {
+          "digest": "sha256:ba2ca177fa9738f7634eda20f1ba346d9cd1621c9e67908da60588763c3686bb",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:kristal-electricalengineering",
+        "surface_digest": "sha256:fe5d37017f49d3932b2cb60811357425d876019effc838e985730787f6402d63",
+        "title": "ElectricalEngineering",
+        "total_bytes": 233137
+      },
+      {
+        "entrypoint": "kristals/electronics/AI_START_HERE.md",
+        "file_count": 26,
+        "materialization_object_count": 0,
+        "path": "kristals/electronics",
+        "slug": "electronics",
+        "state_logical_commitment": {
+          "digest": "sha256:a27f48934b79771b6f5dbd9a6c383b39e9587bb6b3f787bc5973660f11f4e059",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:kristal-electronics",
+        "surface_digest": "sha256:d0ded0504babd05af885af46dcfec6d46c0899c11cc49549d2b7967fd51787da",
+        "title": "Electronics",
+        "total_bytes": 425327
+      },
+      {
+        "entrypoint": "kristals/energy/AI_START_HERE.md",
+        "file_count": 93,
+        "materialization_object_count": 0,
+        "path": "kristals/energy",
+        "slug": "energy",
+        "state_logical_commitment": {
+          "digest": "sha256:881da181f3006159b061d6353d7f5618dc651162ddffb5fed71cc9624ab8148f",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:kristal-energy",
+        "surface_digest": "sha256:610174447ae4a85d387ba495172bd718e6b537b72542576261db9b32bfe7adc0",
+        "title": "Energy",
+        "total_bytes": 5483730
+      },
+      {
+        "entrypoint": "kristals/engineeringconstraints/AI_START_HERE.md",
+        "file_count": 26,
+        "materialization_object_count": 0,
+        "path": "kristals/engineeringconstraints",
+        "slug": "engineeringconstraints",
+        "state_logical_commitment": {
+          "digest": "sha256:b41eb1c05e14b0007c42d98e224d37a514c1ecf64edf7584597e2e324f6a2d68",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:kristal-engineeringconstraints",
+        "surface_digest": "sha256:29e1ab8d561a2557f254f10a4c73830ae37519952619a2c1c73b808f0fb861c0",
+        "title": "EngineeringConstraints",
+        "total_bytes": 431796
+      },
+      {
+        "entrypoint": "kristals/epistemology/AI_START_HERE.md",
+        "file_count": 71,
+        "materialization_object_count": 0,
+        "path": "kristals/epistemology",
+        "slug": "epistemology",
+        "state_logical_commitment": {
+          "digest": "sha256:fb66ac9686855d6b2b4b551b279e36fe1ad7ddd2ce6d06ce6fa41b5243d37f2c",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:kristal-epistemology",
+        "surface_digest": "sha256:0dadb9de4871fe4d506639b62b0fe9844876df533624c289462c924902773381",
+        "title": "Epistemology",
+        "total_bytes": 2468872
+      },
+      {
+        "entrypoint": "kristals/ethics/AI_START_HERE.md",
+        "file_count": 90,
+        "materialization_object_count": 0,
+        "path": "kristals/ethics",
+        "slug": "ethics",
+        "state_logical_commitment": {
+          "digest": "sha256:cd2fd51168225e5fda33505ef6d7a2c4fc9af4b8e80eed6074932d4304b591ca",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:kristal-ethics",
+        "surface_digest": "sha256:aff07f044934c6916a0c5c426640b5b39d827498cca1a543f5b3aba9766e7bbe",
+        "title": "Ethics",
+        "total_bytes": 7446377
+      },
+      {
+        "entrypoint": "kristals/evolution/AI_START_HERE.md",
+        "file_count": 107,
+        "materialization_object_count": 0,
+        "path": "kristals/evolution",
+        "slug": "evolution",
+        "state_logical_commitment": {
+          "digest": "sha256:97b641f05dc3b4d9e8af0c51931f8f43f5924c48990d07158d3995ceb7ad5867",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:kristal-evolution",
+        "surface_digest": "sha256:370e7219300c459a7687790df058d917583e883056442eb703f2f58b792f540c",
+        "title": "Evolution",
+        "total_bytes": 5602181
+      },
+      {
+        "entrypoint": "kristals/finance/AI_START_HERE.md",
+        "file_count": 97,
+        "materialization_object_count": 0,
+        "path": "kristals/finance",
+        "slug": "finance",
+        "state_logical_commitment": {
+          "digest": "sha256:abc779908a04e40dfe8a4ba6ee745f9316ddb759b24c9b878f8aa4999134b85b",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:finance",
+        "surface_digest": "sha256:4c0a774ce56f657e73d21c1eabe94b7c6bb8216da349461536068e4722ce10da",
+        "title": "Finance",
+        "total_bytes": 5940284
+      },
+      {
+        "entrypoint": "kristals/foodbrands/AI_START_HERE.md",
+        "file_count": 37,
+        "materialization_object_count": 0,
+        "path": "kristals/foodbrands",
+        "slug": "foodbrands",
+        "state_logical_commitment": {
+          "digest": "sha256:e41df7d28e730954db8ecea433571c99d77c09db3f7ebc0aee4b8480833b1eb9",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:foodbrands",
+        "surface_digest": "sha256:d8a2a8d5698be67c8a930946e49ce7e1a391b6f52c39b4a012f9981ed6de67dc",
+        "title": "FoodBrands",
+        "total_bytes": 111978
+      },
+      {
+        "entrypoint": "kristals/foodscience/AI_START_HERE.md",
+        "file_count": 97,
+        "materialization_object_count": 0,
+        "path": "kristals/foodscience",
+        "slug": "foodscience",
+        "state_logical_commitment": {
+          "digest": "sha256:b0e77d3109838260eb4d31bb623c736b469f347a29f4491fd5c4f6da561a3677",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:foodscience",
+        "surface_digest": "sha256:ab347e2957580a09978bd89f76933ab1b96bdb28e88e5292a67a6596809bc59f",
+        "title": "FoodScience",
+        "total_bytes": 10565874
+      },
+      {
+        "entrypoint": "kristals/forensics/AI_START_HERE.md",
+        "file_count": 26,
+        "materialization_object_count": 0,
+        "path": "kristals/forensics",
+        "slug": "forensics",
+        "state_logical_commitment": {
+          "digest": "sha256:2d5d2d582e8b80fcb401058bd88652c708400c74b6c885b4544ac837810ea6da",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:forensics",
+        "surface_digest": "sha256:926448c69e608911dd3b7f5189c17843a1cf89a77edb1da2ab9abfcdd2efd744",
+        "title": "Forensics",
+        "total_bytes": 49573
+      },
+      {
+        "entrypoint": "kristals/forestry/AI_START_HERE.md",
+        "file_count": 103,
+        "materialization_object_count": 0,
+        "path": "kristals/forestry",
+        "slug": "forestry",
+        "state_logical_commitment": {
+          "digest": "sha256:c64f6c5d0b5d042a27b336a5877e55c78a3348526235041e2910d4614216adb6",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:forestry",
+        "surface_digest": "sha256:2e935a2c783676fc3e086d9c34c0172aa899a9a9ae025b072e5c448edd83c7b7",
+        "title": "Forestry",
+        "total_bytes": 5704104
+      },
+      {
+        "entrypoint": "kristals/fungi/AI_START_HERE.md",
+        "file_count": 48,
+        "materialization_object_count": 0,
+        "path": "kristals/fungi",
+        "slug": "fungi",
+        "state_logical_commitment": {
+          "digest": "sha256:14cd96fa311d34acad5233287166cd9fc9fede4b8a5dceacfe75b56b10830225",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:fungi",
+        "surface_digest": "sha256:d2c59ae1742a367577c8ce2815663d1d6cdbe0da6cfda6a4af41fe1bf552a546",
+        "title": "Fungi",
+        "total_bytes": 7393550
+      },
+      {
+        "entrypoint": "kristals/games/AI_START_HERE.md",
+        "file_count": 26,
+        "materialization_object_count": 0,
+        "path": "kristals/games",
+        "slug": "games",
+        "state_logical_commitment": {
+          "digest": "sha256:89dca6fbac6c23f463d65d97b8d190d4d6703ec73972ec611d06a3eee9eb546e",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:games",
+        "surface_digest": "sha256:a0735b68a7f661527376a22dcb73d67382ac9c59293a27c963ee19e80fcae16c",
+        "title": "Games",
+        "total_bytes": 54335
+      },
+      {
+        "entrypoint": "kristals/genetics/AI_START_HERE.md",
+        "file_count": 90,
+        "materialization_object_count": 0,
+        "path": "kristals/genetics",
+        "slug": "genetics",
+        "state_logical_commitment": {
+          "digest": "sha256:81a00981fa7b9a052eee76a6a2ff71b6ecbb60443aea8d245d75e1cbbe7919d2",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:genetics",
+        "surface_digest": "sha256:144d5cabc6e6a6c8c29235ebb17e286d1046628f2a59786d9ed22d2e076f9438",
+        "title": "Genetics",
+        "total_bytes": 2121043
+      },
+      {
+        "entrypoint": "kristals/geographyspace/AI_START_HERE.md",
+        "file_count": 50,
+        "materialization_object_count": 0,
+        "path": "kristals/geographyspace",
+        "slug": "geographyspace",
+        "state_logical_commitment": {
+          "digest": "sha256:86f563b5ded3ec190b27212050cdc7edc9793855bed5fa59c739e86c1a712405",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:geographyspace",
+        "surface_digest": "sha256:aa7a5793e8cc39b444c4e17305e9b558278e7416ae27a025d2612e50a71d168b",
+        "title": "GeographySpace",
+        "total_bytes": 3243183
+      },
+      {
+        "entrypoint": "kristals/geology/AI_START_HERE.md",
+        "file_count": 101,
+        "materialization_object_count": 0,
+        "path": "kristals/geology",
+        "slug": "geology",
+        "state_logical_commitment": {
+          "digest": "sha256:c6182de3ca806c4086ce055fed58b5ac29d9c40761eeebebcc505a73ac4e3d28",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:geology",
+        "surface_digest": "sha256:1acf60b1f9a33944a630f12055c043c52f39c662dd343bd984de5f2e8e5517b3",
+        "title": "Geology",
+        "total_bytes": 8912063
+      },
+      {
+        "entrypoint": "kristals/governance/AI_START_HERE.md",
+        "file_count": 93,
+        "materialization_object_count": 5,
+        "path": "kristals/governance",
+        "slug": "governance",
+        "state_logical_commitment": {
+          "digest": "sha256:0abc7effb122f143b2359fcaefb4721b15c35965bd3237e7404c9d7f44ca110c",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:governance",
+        "surface_digest": "sha256:9b35236e458713cbee21a6e0cfcdd117f2627589536d0ac0e46fbc15a1314309",
+        "title": "Governance",
+        "total_bytes": 2909296
+      },
+      {
+        "entrypoint": "kristals/hci/AI_START_HERE.md",
+        "file_count": 29,
+        "materialization_object_count": 6,
+        "path": "kristals/hci",
+        "slug": "hci",
+        "state_logical_commitment": {
+          "digest": "sha256:b4408b509ab02404a2741a398c94ea6e773cf65bc6d23782656e094279e5be10",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:hci",
+        "surface_digest": "sha256:bd181a15b5eccf089319ee11b4e3e81a3a65a930b5059b79cb10c7865d463501",
+        "title": "HCI",
+        "total_bytes": 68239
+      },
+      {
+        "entrypoint": "kristals/history/AI_START_HERE.md",
+        "file_count": 51,
+        "materialization_object_count": 4,
+        "path": "kristals/history",
+        "slug": "history",
+        "state_logical_commitment": {
+          "digest": "sha256:898bea3bfd442b063fd352e9ce3ca9a6bd8c0027731dc986db883d26866d293d",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:history",
+        "surface_digest": "sha256:f4f6cb178b04a2432112cb3379b695b092e7e536ee4a38d1581866458f58302c",
+        "title": "History",
+        "total_bytes": 9432460
+      },
+      {
+        "entrypoint": "kristals/historytech/AI_START_HERE.md",
+        "file_count": 53,
+        "materialization_object_count": 4,
+        "path": "kristals/historytech",
+        "slug": "historytech",
+        "state_logical_commitment": {
+          "digest": "sha256:091b2c41a9621a7b73fdd556ae313f077058145110a590536362c2ab2939ec15",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:historytech",
+        "surface_digest": "sha256:e4fcc113ce1738890c8d5d9a13143c7374d6b6b0ba559b1e93b8451461791436",
+        "title": "HistoryTech",
+        "total_bytes": 39781274
+      },
+      {
+        "entrypoint": "kristals/homecare/AI_START_HERE.md",
+        "file_count": 30,
+        "materialization_object_count": 3,
+        "path": "kristals/homecare",
+        "slug": "homecare",
+        "state_logical_commitment": {
+          "digest": "sha256:de24b8d9ac4f924f4b6ea71b635cfe324a9875fa78680eab3c7ac6237f799895",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:homecare",
+        "surface_digest": "sha256:75b6eb6ced09969f6de3279a92b6d573b5ff90614696717230a2883605c45ce8",
+        "title": "HomeCare",
+        "total_bytes": 58323
+      },
+      {
+        "slug": "hospital-ops",
+        "title": "Kristal Hospital Ops",
+        "path": "kristals/hospital-ops",
+        "entrypoint": "kristals/hospital-ops/AI_START_HERE.md",
+        "state_ref": "urn:kristal:state:hospital-ops",
+        "state_logical_commitment": {
+          "profile": "kristal.state-commitment/jcs-sha256-v1",
+          "digest": "sha256:b63ef283d0df19b53478ca065d7d1f73619ce843fbcb140a57ca8bf1768ac3cc"
+        },
+        "surface_digest": "sha256:8f30b0fd314284f5f0941413683bf8f519d8bf8d7afab9774aef9e3b79c2338c",
+        "file_count": 29,
+        "total_bytes": 69138,
+        "materialization_object_count": 0
+      },
+      {
+        "entrypoint": "kristals/humanbody/AI_START_HERE.md",
+        "file_count": 97,
+        "materialization_object_count": 4,
+        "path": "kristals/humanbody",
+        "slug": "humanbody",
+        "state_logical_commitment": {
+          "digest": "sha256:c53b0b989ff44322e509dc4cd965530077e14441140cc6f0d6a3e60833021e62",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:humanbody",
+        "surface_digest": "sha256:0173fc339a4082ac83417a2748641e61b723c1739716e58e9b8e0a139a6e86ae",
+        "title": "HumanBody",
+        "total_bytes": 22878580
+      },
+      {
+        "entrypoint": "kristals/hydrology/AI_START_HERE.md",
+        "file_count": 93,
+        "materialization_object_count": 5,
+        "path": "kristals/hydrology",
+        "slug": "hydrology",
+        "state_logical_commitment": {
+          "digest": "sha256:7819730497301d323290fe3ea914f9b6695ff910c37d487d6a34442d399500f9",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:hydrology",
+        "surface_digest": "sha256:01355613e0dc56e6512861fcc2940a1ecfb5fc8aa114551de57ca963d50a2c33",
+        "title": "Hydrology",
+        "total_bytes": 4153951
+      },
+      {
+        "entrypoint": "kristals/infrastructure/AI_START_HERE.md",
+        "file_count": 93,
+        "materialization_object_count": 6,
+        "path": "kristals/infrastructure",
+        "slug": "infrastructure",
+        "state_logical_commitment": {
+          "digest": "sha256:4c3c75a7fa7e1b6295361506046d37c58a39554f7fa5c43d187ef272fb545189",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:infrastructure",
+        "surface_digest": "sha256:1c23daec6036d63abf6abb065f1768f82cc61894e8b8f25076d9721c3b18e36e",
+        "title": "Infrastructure",
+        "total_bytes": 3337178
+      },
+      {
+        "entrypoint": "kristals/internet/AI_START_HERE.md",
+        "file_count": 74,
+        "materialization_object_count": 13,
+        "path": "kristals/internet",
+        "slug": "internet",
+        "state_logical_commitment": {
+          "digest": "sha256:4dc021e3ffeb97a69e8edfbd87be18766852d73bf4d44fdd128a72e51e4f38f0",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:internet",
+        "surface_digest": "sha256:72e0bdfa0094b4fd3c27ddc09eedcd832ddbbf249514326345b4690c198430fb",
+        "title": "Internet",
+        "total_bytes": 2993878
+      },
+      {
+        "entrypoint": "kristals/k-monetary-system/AI_START_HERE.md",
+        "file_count": 108,
+        "materialization_object_count": 0,
+        "path": "kristals/k-monetary-system",
+        "slug": "k-monetary-system",
+        "state_logical_commitment": {
+          "digest": "sha256:53cdf568c0a7fee24d2993968b09a25fd522cdafc6dc96877864023fb1982c9b",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:k-monetary-system",
+        "surface_digest": "sha256:1b0b26e4710188b302e81fc1d514e9d9bb93d8971b21d7ac91cfba1323d7c543",
+        "title": "K Monetary System — Socio-Monetary Transition Model",
+        "total_bytes": 1181142
+      },
+      {
+        "entrypoint": "kristals/king-klown-media/AI_START_HERE.md",
+        "file_count": 45,
+        "materialization_object_count": 9,
+        "path": "kristals/king-klown-media",
+        "slug": "king-klown-media",
+        "state_logical_commitment": {
+          "digest": "sha256:f237db441d6946b45b7cc06a82e96afe3f43d00dbb6192274e27785bb4f599ba",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:king-klown-media",
+        "surface_digest": "sha256:46d76d64b3bc12e1fe8e7b4187aec184a06a578d4d86f68b2d9472a1d5a8748a",
+        "title": "King Klown 4.2.0 MEDIA",
+        "total_bytes": 519815
+      },
+      {
+        "entrypoint": "kristals/koa-ecosystem/AI_START_HERE.md",
+        "file_count": 29,
+        "materialization_object_count": 19,
+        "path": "kristals/koa-ecosystem",
+        "slug": "koa-ecosystem",
+        "state_logical_commitment": {
+          "digest": "sha256:77e97e70d2d5aeb28faa7cecb43bd8c9a17855a42d1bdf6fe73e9e0b126735f1",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:koa-ecosystem:state",
+        "surface_digest": "sha256:e6635724b81068b28ae4273a8304b05651a935aabc35ebf7dd2365aba410b26f",
+        "title": "kOA Ecosystem",
+        "total_bytes": 186239
+      },
+      {
+        "entrypoint": "kristals/koa-sales-pitch/AI_START_HERE.md",
+        "file_count": 28,
+        "materialization_object_count": 0,
+        "path": "kristals/koa-sales-pitch",
+        "slug": "koa-sales-pitch",
+        "state_logical_commitment": {
+          "digest": "sha256:97bf4babbe6111bd71cc2f4687c1320da4466f91aca3da2dcd37d9c8a83a224e",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:koa-sales-pitch",
+        "surface_digest": "sha256:371d4473e39c0eff7af39aa63d448349f0754d6897d0acddd0dddecb492e55cc",
+        "title": "kOA / Koali Sales Pitch",
+        "total_bytes": 701184
+      },
+      {
+        "entrypoint": "kristals/law/AI_START_HERE.md",
+        "file_count": 96,
+        "materialization_object_count": 9,
+        "path": "kristals/law",
+        "slug": "law",
+        "state_logical_commitment": {
+          "digest": "sha256:5f1713f065df675c46eba0d601e9cade6712b6c2c9cf857e182f3c71869613ac",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:law",
+        "surface_digest": "sha256:dcb35657474b52ac01f9d6010ec14092b2f8face40fcb93e9ef3f5c2b3075b8b",
+        "title": "Law",
+        "total_bytes": 4215130
+      },
+      {
+        "entrypoint": "kristals/linguistics/AI_START_HERE.md",
+        "file_count": 91,
+        "materialization_object_count": 0,
+        "path": "kristals/linguistics",
+        "slug": "linguistics",
+        "state_logical_commitment": {
+          "digest": "sha256:9b3ad6c57fdfd355d33f55eff2be2cb1cac0590d30352ca0c2efa14d47b563a2",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:linguistics",
+        "surface_digest": "sha256:5b7b89a9072f41f64ce4c0dfa55baee937f3a5e6a0a2f5e871cf54b988bb971b",
+        "title": "Linguistics",
+        "total_bytes": 4656109
+      },
+      {
+        "entrypoint": "kristals/literature/AI_START_HERE.md",
+        "file_count": 51,
+        "materialization_object_count": 0,
+        "path": "kristals/literature",
+        "slug": "literature",
+        "state_logical_commitment": {
+          "digest": "sha256:49f22ae05a0fc779b2fd6d35b3ec44701ad251f08e0c0d24fb58a721d95c14cb",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:literature",
+        "surface_digest": "sha256:8651b1b20db54a5750a646b0c83d3030da529f1af74dabf90d32ae77c2e3b7ca",
+        "title": "Literature",
+        "total_bytes": 17488112
+      },
+      {
+        "entrypoint": "kristals/logic/AI_START_HERE.md",
+        "file_count": 27,
+        "materialization_object_count": 0,
+        "path": "kristals/logic",
+        "slug": "logic",
+        "state_logical_commitment": {
+          "digest": "sha256:42f614e25d5d2f6ba82bf4b16c59e2423da55eed012861cdc7c1bf7a2d2cc996",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:logic",
+        "surface_digest": "sha256:ad90c3fdd7eb5e80604879861438fa303738ea59f3ad797685a59fe1533e6301",
+        "title": "Logic",
+        "total_bytes": 524848
+      },
+      {
+        "entrypoint": "kristals/logistics/AI_START_HERE.md",
+        "file_count": 27,
+        "materialization_object_count": 0,
+        "path": "kristals/logistics",
+        "slug": "logistics",
+        "state_logical_commitment": {
+          "digest": "sha256:9807bbe4c0afdc5c4d986897a1cadf077e16641a90a9f79316da049e2e089237",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:logistics",
+        "surface_digest": "sha256:eff68489eb72acaabc1c9baee219b94f2026a3d4a811d0464363111beb73d536",
+        "title": "Logistics",
+        "total_bytes": 426134
+      },
+      {
+        "entrypoint": "kristals/manufacturing/AI_START_HERE.md",
+        "file_count": 27,
+        "materialization_object_count": 0,
+        "path": "kristals/manufacturing",
+        "slug": "manufacturing",
+        "state_logical_commitment": {
+          "digest": "sha256:ab83dfd868d40f90d057cacf5b1955dcee90a11a915a867525eb53cbeada269f",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:manufacturing",
+        "surface_digest": "sha256:d74c606f8554e81d6fea5851c70ddcff5ed15703a06543d5f98004e9f86a7eba",
+        "title": "Manufacturing",
+        "total_bytes": 922746
+      },
+      {
+        "entrypoint": "kristals/maritime/AI_START_HERE.md",
+        "file_count": 91,
+        "materialization_object_count": 0,
+        "path": "kristals/maritime",
+        "slug": "maritime",
+        "state_logical_commitment": {
+          "digest": "sha256:c89b8de12a868674d3c1c9a510f9491dcd88fdfafa6bfb0f21b1421b4985e877",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:maritime",
+        "surface_digest": "sha256:eb80bca01f20ca7ac6c218f7a6751496ac169534655d6c7bab78f161b788315d",
+        "title": "Maritime",
+        "total_bytes": 5682401
+      },
+      {
+        "entrypoint": "kristals/materials/AI_START_HERE.md",
+        "file_count": 76,
+        "materialization_object_count": 0,
+        "path": "kristals/materials",
+        "slug": "materials",
+        "state_logical_commitment": {
+          "digest": "sha256:910348ac7aecc65b3c6cde5ab5cc9b7e62738c2123c7a1a10bd302e476b28748",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:materials",
+        "surface_digest": "sha256:7517f88ca2b6fd513cf3e31d21b5704d1c11465417323b5ade5a4182607ed9c1",
+        "title": "Materials",
+        "total_bytes": 6641393
+      },
+      {
+        "entrypoint": "kristals/mechanicalengineering/AI_START_HERE.md",
+        "file_count": 29,
+        "materialization_object_count": 0,
+        "path": "kristals/mechanicalengineering",
+        "slug": "mechanicalengineering",
+        "state_logical_commitment": {
+          "digest": "sha256:cf0959ebd2173a8f1dbd949420fec251c245675457aab35a803407577da3c3d0",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:mechanical-engineering",
+        "surface_digest": "sha256:396f1ba9be82740699269468f7a437db78610a171f7b20b23e440a31e87a768e",
+        "title": "MechanicalEngineering",
+        "total_bytes": 490500
+      },
+      {
+        "entrypoint": "kristals/media/AI_START_HERE.md",
+        "file_count": 34,
+        "materialization_object_count": 0,
+        "path": "kristals/media",
+        "slug": "media",
+        "state_logical_commitment": {
+          "digest": "sha256:b59301b5cfe23c97feefdcaacc19917d2352738d8e7256265d6d77b76285b94e",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:media",
+        "surface_digest": "sha256:c063192ce751f4e63c82b1f9ecf7d004368d499351894a2cf73a0fe925b4ac79",
+        "title": "Media",
+        "total_bytes": 1428412
+      },
+      {
+        "entrypoint": "kristals/medicine/AI_START_HERE.md",
+        "file_count": 91,
+        "materialization_object_count": 0,
+        "path": "kristals/medicine",
+        "slug": "medicine",
+        "state_logical_commitment": {
+          "digest": "sha256:3672a6d0df71b739fe81ef871439e0eb4fb39009be53521e359bf5620bd15e49",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:medicine",
+        "surface_digest": "sha256:c545712bdace9026754423e4ae4b9642258d6b0ec6d8109b58fcf64bbe249a4d",
+        "title": "Medicine",
+        "total_bytes": 3415969
+      },
+      {
+        "entrypoint": "kristals/metrology/AI_START_HERE.md",
+        "file_count": 74,
+        "materialization_object_count": 2,
+        "path": "kristals/metrology",
+        "slug": "metrology",
+        "state_logical_commitment": {
+          "digest": "sha256:d82b8b7c6de3df62753ca9ef48e5b9daf1c00beaa597b75613e9d3fd66e6229b",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:metrology:state",
+        "surface_digest": "sha256:84a4d1f00b40c4556ad0a5184a8f705c91dcdeb8d756d657d74febab07458cb5",
+        "title": "Metrology",
+        "total_bytes": 6500731
+      },
+      {
+        "entrypoint": "kristals/microbiology/AI_START_HERE.md",
+        "file_count": 79,
+        "materialization_object_count": 2,
+        "path": "kristals/microbiology",
+        "slug": "microbiology",
+        "state_logical_commitment": {
+          "digest": "sha256:d6084a3ee5720a622e871a014f93aad41e858fa323c7067b28a3286fb4e97e5f",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:microbiology:state",
+        "surface_digest": "sha256:ed0d885b00e02ccc4854a1986d32f0e9c63b5ffcb0957e4f0149d0c719b737c6",
+        "title": "Microbiology",
+        "total_bytes": 5052659
+      },
+      {
+        "entrypoint": "kristals/mind/AI_START_HERE.md",
+        "file_count": 29,
+        "materialization_object_count": 2,
+        "path": "kristals/mind",
+        "slug": "mind",
+        "state_logical_commitment": {
+          "digest": "sha256:129263889ac0fb66334cb45240e30fc07f0905bd70ff3994638b2741a63a8b2a",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:mind:state",
+        "surface_digest": "sha256:01f8e8f938edbfaea1909e1297331af8b58830b6e3ff9262c650c413ddca675d",
+        "title": "Mind",
+        "total_bytes": 343129
+      },
+      {
+        "entrypoint": "kristals/mineralogy/AI_START_HERE.md",
+        "file_count": 51,
+        "materialization_object_count": 2,
+        "path": "kristals/mineralogy",
+        "slug": "mineralogy",
+        "state_logical_commitment": {
+          "digest": "sha256:e44829573b505b85e817e5e5fb22b51294fc37365a7514a3e7c208e2d00f0692",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:mineralogy:state",
+        "surface_digest": "sha256:00c734e4197e7ffdb61feac837cb255e6c8f422a0f1058dcfaf8a321ee06115b",
+        "title": "Mineralogy",
+        "total_bytes": 18295072
+      },
+      {
+        "entrypoint": "kristals/music/AI_START_HERE.md",
+        "file_count": 76,
+        "materialization_object_count": 2,
+        "path": "kristals/music",
+        "slug": "music",
+        "state_logical_commitment": {
+          "digest": "sha256:a2b94e05e2b4e270b6c0f6fc6c396e1c7c7339c5a7d49f93bf82bdf284944deb",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:music:state",
+        "surface_digest": "sha256:23bc87564f022c79da272d022cda9dfbfc9562b76d6b02a0567f7ddd56b5077f",
+        "title": "Music",
+        "total_bytes": 4699003
+      },
+      {
+        "entrypoint": "kristals/mythology/AI_START_HERE.md",
+        "file_count": 51,
+        "materialization_object_count": 2,
+        "path": "kristals/mythology",
+        "slug": "mythology",
+        "state_logical_commitment": {
+          "digest": "sha256:0e89289e4488b7735882bfe4a08fe3ac59fb099e85c37e950f2bce536980b21a",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:mythology:state",
+        "surface_digest": "sha256:f61bee1a4c80b52f853344e94bb671567fe735b611d85496f8d6660ebfff7ac2",
+        "title": "Mythology",
+        "total_bytes": 5917859
+      },
+      {
+        "entrypoint": "kristals/naturalhazards/AI_START_HERE.md",
+        "file_count": 93,
+        "materialization_object_count": 2,
+        "path": "kristals/naturalhazards",
+        "slug": "naturalhazards",
+        "state_logical_commitment": {
+          "digest": "sha256:c2cbd93ee0ebeda64f5b7e195965dbc32eb1912fae949b80df19972910f67a04",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:naturalhazards:state",
+        "surface_digest": "sha256:225b9b29827b8fa36c45a825d28b0334500b070d81eedd54eb4dd900fad50bec",
+        "title": "NaturalHazards",
+        "total_bytes": 6452940
+      },
+      {
+        "entrypoint": "kristals/neuroscience/AI_START_HERE.md",
+        "file_count": 100,
+        "materialization_object_count": 2,
+        "path": "kristals/neuroscience",
+        "slug": "neuroscience",
+        "state_logical_commitment": {
+          "digest": "sha256:c88498e74e3f56f1c22fcf787f6ca2fec423903826be59c13aa4cd0987ae518b",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:neuroscience:state",
+        "surface_digest": "sha256:df15b96253a9afe689a4bf52db5b950889750fcb913eab816f204969cc9595f4",
+        "title": "Neuroscience",
+        "total_bytes": 10229049
+      },
+      {
+        "entrypoint": "kristals/nutrition/AI_START_HERE.md",
+        "file_count": 110,
+        "materialization_object_count": 2,
+        "path": "kristals/nutrition",
+        "slug": "nutrition",
+        "state_logical_commitment": {
+          "digest": "sha256:b206cdf0af0c1d5daf116b2c95d5abbe54d335fd1e541399d11a9c092372e367",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:nutrition:state",
+        "surface_digest": "sha256:7e424bf072e2066f3a5262cdfc148ef854a79f0e0e8a8422d6f5d528313f52ea",
+        "title": "Nutrition",
+        "total_bytes": 11257300
+      },
+      {
+        "entrypoint": "kristals/ocean/AI_START_HERE.md",
+        "file_count": 93,
+        "materialization_object_count": 2,
+        "path": "kristals/ocean",
+        "slug": "ocean",
+        "state_logical_commitment": {
+          "digest": "sha256:4c9232984a5dae6eec23470c5c293788869748223dec5d8001da93d5fb79b46b",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:ocean:state",
+        "surface_digest": "sha256:796571504311c5aacff707cc8e1b96454bc26a82da6d8240d6f37a54bda55da0",
+        "title": "Ocean",
+        "total_bytes": 4799945
+      },
+      {
+        "entrypoint": "kristals/organizations/AI_START_HERE.md",
+        "file_count": 71,
+        "materialization_object_count": 0,
+        "path": "kristals/organizations",
+        "slug": "organizations",
+        "state_logical_commitment": {
+          "digest": "sha256:109c045d52d519e036c482e7089d6237e1da9f8ca859b5f7a5958a7b170898d9",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:organizations",
+        "surface_digest": "sha256:636b583995f16db06d99c7fcd0f84ecae0a39fcb9f1699c3ec02820f7292b510",
+        "title": "Organizations",
+        "total_bytes": 4787859
+      },
+      {
+        "entrypoint": "kristals/paleontology/AI_START_HERE.md",
+        "file_count": 48,
+        "materialization_object_count": 0,
+        "path": "kristals/paleontology",
+        "slug": "paleontology",
+        "state_logical_commitment": {
+          "digest": "sha256:5bbf12d7175c195afff02ad299912bb0a45e23a41af3f3891dafacb8eaba7841",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:paleontology",
+        "surface_digest": "sha256:b9676c8cbd86f0317b4f789b0d7457dfa39c22b6cbf22142d654cebb532e0388",
+        "title": "Paleontology",
+        "total_bytes": 7461802
+      },
+      {
+        "entrypoint": "kristals/pharmacology/AI_START_HERE.md",
+        "file_count": 71,
+        "materialization_object_count": 0,
+        "path": "kristals/pharmacology",
+        "slug": "pharmacology",
+        "state_logical_commitment": {
+          "digest": "sha256:8a2d166bdad82ca3c79f58bf34f17f0c04e8411ecaf1ae6318160689c7df0897",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:pharmacology",
+        "surface_digest": "sha256:870d9bf5a22b56aa1851758d292fb49b7f0d811b49e01b5676fc8e69a9f4ea1d",
+        "title": "Pharmacology",
+        "total_bytes": 3588557
+      },
+      {
+        "entrypoint": "kristals/philosophy/AI_START_HERE.md",
+        "file_count": 71,
+        "materialization_object_count": 0,
+        "path": "kristals/philosophy",
+        "slug": "philosophy",
+        "state_logical_commitment": {
+          "digest": "sha256:ae89a6e4e3919f1c72840cd8993c3b7fccaf757575950a64dcdbee81d7f16670",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:philosophy",
+        "surface_digest": "sha256:bde3edd81b1b1a03d8dc7baaecd331a34c70c4172de1e604a86d0f5fd170ddc2",
+        "title": "Philosophy",
+        "total_bytes": 5277291
+      },
+      {
+        "entrypoint": "kristals/physics/AI_START_HERE.md",
+        "file_count": 93,
+        "materialization_object_count": 0,
+        "path": "kristals/physics",
+        "slug": "physics",
+        "state_logical_commitment": {
+          "digest": "sha256:20ad9b904de56aea42a5e07c34c10a02f763973e6dc3f15d04edf0ecf5965485",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:physics",
+        "surface_digest": "sha256:d4c1847b283cf81e489e7c7880d897d56dad8885605ce163ded9e830858343dc",
+        "title": "Physics",
+        "total_bytes": 24387279
+      },
+      {
+        "entrypoint": "kristals/pi-theory/AI_START_HERE.md",
+        "file_count": 29,
+        "materialization_object_count": 7,
+        "path": "kristals/pi-theory",
+        "slug": "pi-theory",
+        "state_logical_commitment": {
+          "digest": "sha256:20122cff77651fdd0a3767a9a9adafdbb86779cd3140eb4699ff67088c0d7477",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:pi-theory",
+        "surface_digest": "sha256:daef1e20b1c19095915dff57b29e676030275732d7b6ddfa89fd21d0352ab708",
+        "title": "PiTheory",
+        "total_bytes": 82663
+      },
+      {
+        "entrypoint": "kristals/policeops/AI_START_HERE.md",
+        "file_count": 27,
+        "materialization_object_count": 0,
+        "path": "kristals/policeops",
+        "slug": "policeops",
+        "state_logical_commitment": {
+          "digest": "sha256:46b7848a7c82b0a98f735fe993dcfab545d50f47ce44f1c8bc5ab2875f9f3ca1",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:policeops",
+        "surface_digest": "sha256:8db7b84ed167f0acd246612d78bcdd53fded7e914e7318dd869c88087f186c0b",
+        "title": "PoliceOps",
+        "total_bytes": 63486
+      },
+      {
+        "entrypoint": "kristals/pouvoirs-australie/AI_START_HERE.md",
+        "file_count": 26,
+        "materialization_object_count": 0,
+        "path": "kristals/pouvoirs-australie",
+        "slug": "pouvoirs-australie",
+        "state_logical_commitment": {
+          "digest": "sha256:fa3e5f53d784509e2c146ad2c823e6faab750b8ea6e16a019ac4454ae5fd84e5",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:pouvoirs-australie",
+        "surface_digest": "sha256:005d4806fe899891ee04683a8bfe4c92c59f18e7a1b40c9aa50a75c9eeb84c1f",
+        "title": "Pouvoirs-Australie",
+        "total_bytes": 238180
+      },
+      {
+        "entrypoint": "kristals/pouvoirs-canada-quebec/AI_START_HERE.md",
+        "file_count": 26,
+        "materialization_object_count": 0,
+        "path": "kristals/pouvoirs-canada-quebec",
+        "slug": "pouvoirs-canada-quebec",
+        "state_logical_commitment": {
+          "digest": "sha256:ed0aecc8012858b5796c9a187b60bd57e249d204e5e0d5c3c72053e3dbe44568",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:pouvoirs-canada-quebec",
+        "surface_digest": "sha256:4e72207302bdce3818942b33702ae57f0cb7e16178c7a1e15070f502d11662f9",
+        "title": "Pouvoirs-Canada-Quebec",
+        "total_bytes": 191677
+      },
+      {
+        "entrypoint": "kristals/pouvoirs-coree-du-sud/AI_START_HERE.md",
+        "file_count": 26,
+        "materialization_object_count": 0,
+        "path": "kristals/pouvoirs-coree-du-sud",
+        "slug": "pouvoirs-coree-du-sud",
+        "state_logical_commitment": {
+          "digest": "sha256:386d84f1aedb7f14f23a09b3de9b60f9dd82ffd6e00764a43e9ff00daef929c7",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:pouvoirs-coree-du-sud",
+        "surface_digest": "sha256:5b566e685367070d53a17cba7442fbdb177afe440d84f1fb11514539c085c4db",
+        "title": "Pouvoirs-Coree-du-Sud",
+        "total_bytes": 201014
+      },
+      {
+        "entrypoint": "kristals/pouvoirs-finlande/AI_START_HERE.md",
+        "file_count": 26,
+        "materialization_object_count": 0,
+        "path": "kristals/pouvoirs-finlande",
+        "slug": "pouvoirs-finlande",
+        "state_logical_commitment": {
+          "digest": "sha256:d3d6e89d8b7a6193f2ef0084bcca065b8cd0fda92a42e9998dda8ab81c1ca398",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:pouvoirs-finlande",
+        "surface_digest": "sha256:3083956eec5fd1a9d3c849c0206a15b0643aaaa8ccd18180abebfa90a3dd3411",
+        "title": "Pouvoirs-Finlande",
+        "total_bytes": 247521
+      },
+      {
+        "entrypoint": "kristals/pouvoirs-france/AI_START_HERE.md",
+        "file_count": 26,
+        "materialization_object_count": 0,
+        "path": "kristals/pouvoirs-france",
+        "slug": "pouvoirs-france",
+        "state_logical_commitment": {
+          "digest": "sha256:abd1fe8fc65dfa6730886124c4b0cb159bf69ed8a46ccddb5dda3798d7e0f880",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:pouvoirs-france",
+        "surface_digest": "sha256:4613cf5386f4b7c43aea73b5064755350cebdc4369f8a41e5b171a064dfb72c3",
+        "title": "Pouvoirs-France",
+        "total_bytes": 209453
+      },
+      {
+        "entrypoint": "kristals/pouvoirs-japon/AI_START_HERE.md",
+        "file_count": 26,
+        "materialization_object_count": 0,
+        "path": "kristals/pouvoirs-japon",
+        "slug": "pouvoirs-japon",
+        "state_logical_commitment": {
+          "digest": "sha256:e4696fab4e279bf24765b947c2d32a0f3b949567ae22d451a9f04ba840e98d58",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:pouvoirs-japon",
+        "surface_digest": "sha256:ea39a71c6e1b20a1851962ec32771816afe9fa16851c0a804f69a8ae816839dd",
+        "title": "Pouvoirs-Japon",
+        "total_bytes": 203033
+      },
+      {
+        "entrypoint": "kristals/pouvoirs-pays-bas/AI_START_HERE.md",
+        "file_count": 26,
+        "materialization_object_count": 0,
+        "path": "kristals/pouvoirs-pays-bas",
+        "slug": "pouvoirs-pays-bas",
+        "state_logical_commitment": {
+          "digest": "sha256:33a01a6ccc5dc180a044af71bb4c6cc7f6ca581908eebdd09943131e30150ff1",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:pouvoirs-pays-bas",
+        "surface_digest": "sha256:8029d6bd8f02b03052283cacdc92b1bf7a218817b64b13dfc8d6b6a7abaff1f8",
+        "title": "Pouvoirs-Pays-Bas",
+        "total_bytes": 262436
+      },
+      {
+        "entrypoint": "kristals/power-dynamics/AI_START_HERE.md",
+        "file_count": 28,
+        "materialization_object_count": 1,
+        "path": "kristals/power-dynamics",
+        "slug": "power-dynamics",
+        "state_logical_commitment": {
+          "digest": "sha256:7b9a4cbfa76756d13a50753ecb9faf0bdeaae015da5487366ad09c48b02f696e",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:power",
+        "surface_digest": "sha256:03278bed1108969ee963fba2ce26de5223a437fc8a7a87855cd172ccedd3d648",
+        "title": "Power — Topologie du pouvoir / Power Dynamics",
+        "total_bytes": 56557
+      },
+      {
+        "entrypoint": "kristals/prime-numbers/AI_START_HERE.md",
+        "file_count": 41,
+        "materialization_object_count": 0,
+        "path": "kristals/prime-numbers",
+        "slug": "prime-numbers",
+        "state_logical_commitment": {
+          "digest": "sha256:ec0c647012acf3906009f33ce5d4cf86fc6bc2848be1b7d36d87aa511a688c91",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:prime-numbers",
+        "surface_digest": "sha256:887d15e345834d89c0d9557018a45d5d01314d220667eec45d99a5cb1397c7b9",
+        "title": "prime-numbers",
+        "total_bytes": 114890
+      },
+      {
+        "entrypoint": "kristals/publichealth/AI_START_HERE.md",
+        "file_count": 90,
+        "materialization_object_count": 0,
+        "path": "kristals/publichealth",
+        "slug": "publichealth",
+        "state_logical_commitment": {
+          "digest": "sha256:852b67d5035c992a15bc1701608143cce7568a42c3236e521b9595d78ba4b1f2",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:public-health",
+        "surface_digest": "sha256:52bd7275cecb07b63f8bc5ddda80e6b7c47863b5747eaad1729e691b6328e15d",
+        "title": "PublicHealth",
+        "total_bytes": 4032664
+      },
+      {
+        "entrypoint": "kristals/recipes/AI_START_HERE.md",
+        "file_count": 41,
+        "materialization_object_count": 0,
+        "path": "kristals/recipes",
+        "slug": "recipes",
+        "state_logical_commitment": {
+          "digest": "sha256:5318163afb08353c04e72112999d91e8b48d97e5f527235e932a603b85fd33c4",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:recipes",
+        "surface_digest": "sha256:102bec562a1a918d2b4a8f1bcde591851c2152c6d080cb43485d5da10ce0a817",
+        "title": "Recipes",
+        "total_bytes": 315226
+      },
+      {
+        "entrypoint": "kristals/religion/AI_START_HERE.md",
+        "file_count": 90,
+        "materialization_object_count": 0,
+        "path": "kristals/religion",
+        "slug": "religion",
+        "state_logical_commitment": {
+          "digest": "sha256:9c4c1f6374d2803514ebb06de8ae96d9e5e3cc308870b79b5f9e3a65c8f77a22",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:religion",
+        "surface_digest": "sha256:8978e2506975708feadcbde0796f7fb01ea40ff2d907829d08049d638c36c75a",
+        "title": "Religion",
+        "total_bytes": 9840693
+      },
+      {
+        "entrypoint": "kristals/robotics/AI_START_HERE.md",
+        "file_count": 26,
+        "materialization_object_count": 0,
+        "path": "kristals/robotics",
+        "slug": "robotics",
+        "state_logical_commitment": {
+          "digest": "sha256:31e7ed7434833bbd4a15aeb6371dd4571b822f5f607dae6c468733de92ac4d8b",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:robotics",
+        "surface_digest": "sha256:7d116ef5eeac70583f143fb83b45b461abd360e03800853b25aeda0a1463d4d0",
+        "title": "Robotics",
+        "total_bytes": 250904
+      },
+      {
+        "entrypoint": "kristals/scolqc/AI_START_HERE.md",
+        "file_count": 33,
+        "materialization_object_count": 48,
+        "path": "kristals/scolqc",
+        "slug": "scolqc",
+        "state_logical_commitment": {
+          "digest": "sha256:76020a229f3db812d3b10c3f51ebc56818281966bd0dd93c562003e0541a71b9",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:education-quebec",
+        "surface_digest": "sha256:f4938b5b4be9b014cf1eb5b8f625b115baf907b5312d66f9d1afdbd7ec0b64f3",
+        "title": "ScolQc — Éducation Québec",
+        "total_bytes": 309844
+      },
+      {
+        "entrypoint": "kristals/sociology/AI_START_HERE.md",
+        "file_count": 73,
+        "materialization_object_count": 0,
+        "path": "kristals/sociology",
+        "slug": "sociology",
+        "state_logical_commitment": {
+          "digest": "sha256:97117dbea1dff2853b00a053eff77df46b1209ab047b3c5349515a3d31baa086",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:sociology",
+        "surface_digest": "sha256:d47719349f553bbcf769cc149028fb446e0d4a91fb1415e6e1ce75d6ae095cae",
+        "title": "Sociology",
+        "total_bytes": 2979067
+      },
+      {
+        "entrypoint": "kristals/software/AI_START_HERE.md",
+        "file_count": 26,
+        "materialization_object_count": 0,
+        "path": "kristals/software",
+        "slug": "software",
+        "state_logical_commitment": {
+          "digest": "sha256:bb4c4a11d82d6efee72b7eed05b5674e44fcd7028ec48477fea060ceaf083dee",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:software",
+        "surface_digest": "sha256:e57962a221114d270524e043f65700241612e3e428d2f2ba22eca7311789507c",
+        "title": "Software",
+        "total_bytes": 279772
+      },
+      {
+        "entrypoint": "kristals/soil/AI_START_HERE.md",
+        "file_count": 26,
+        "materialization_object_count": 0,
+        "path": "kristals/soil",
+        "slug": "soil",
+        "state_logical_commitment": {
+          "digest": "sha256:9b39862e9f40aec5991c0f7d12237fd83e23673a3793c3e1cee04b31fbfaea72",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:soil",
+        "surface_digest": "sha256:11c9eade6f1d169a50623a3774d9e9c98a93253cb9a8452e9225b18dd2b4322b",
+        "title": "Soil",
+        "total_bytes": 847124
+      },
+      {
+        "entrypoint": "kristals/solarsystem/AI_START_HERE.md",
+        "file_count": 48,
+        "materialization_object_count": 0,
+        "path": "kristals/solarsystem",
+        "slug": "solarsystem",
+        "state_logical_commitment": {
+          "digest": "sha256:436bd792f347185c3e21da9ef3d11400f7e32b113c6eff2b49b32fe3096f1d9b",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:solar-system",
+        "surface_digest": "sha256:34a60ea67839a45833c4de5244fa47ff3d14af39dd98d34f0fbe870d00a51ffc",
+        "title": "SolarSystem",
+        "total_bytes": 38931791
+      },
+      {
+        "entrypoint": "kristals/sports/AI_START_HERE.md",
+        "file_count": 48,
+        "materialization_object_count": 0,
+        "path": "kristals/sports",
+        "slug": "sports",
+        "state_logical_commitment": {
+          "digest": "sha256:9ad70993a86cd7f2f17f7d44cb8a79c1c7c9bdcacfeeac8e644bc57b15bf3750",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:sports",
+        "surface_digest": "sha256:e7c659f54009703be90987ab85b230788b4e3627973d16a3912292ecf40e5a1f",
+        "title": "Sports",
+        "total_bytes": 11994252
+      },
+      {
+        "entrypoint": "kristals/standards/AI_START_HERE.md",
+        "file_count": 26,
+        "materialization_object_count": 0,
+        "path": "kristals/standards",
+        "slug": "standards",
+        "state_logical_commitment": {
+          "digest": "sha256:d89185186866417ef3d76e19754c7317b002ce0c6e53ad0a9b9f1455fac4a05f",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:standards",
+        "surface_digest": "sha256:c9040d5acb8a5de12182869e2d853f9cd2510d735f162b031f226c539cdc0bd8",
+        "title": "Standards",
+        "total_bytes": 729329
+      },
+      {
+        "entrypoint": "kristals/technology/AI_START_HERE.md",
+        "file_count": 91,
+        "materialization_object_count": 0,
+        "path": "kristals/technology",
+        "slug": "technology",
+        "state_logical_commitment": {
+          "digest": "sha256:9cd38c80303a2dd6f42435348ed94f35bf66355995f3276ce655f8a3548b3e17",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:technology",
+        "surface_digest": "sha256:cab5ef4dfe8792bbaf177715f37677b1ee6307ed462abbffb9d453ac96e7794d",
+        "title": "Technology",
+        "total_bytes": 12461321
+      },
+      {
+        "entrypoint": "kristals/telecommunications/AI_START_HERE.md",
+        "file_count": 33,
+        "materialization_object_count": 0,
+        "path": "kristals/telecommunications",
+        "slug": "telecommunications",
+        "state_logical_commitment": {
+          "digest": "sha256:f20182119784db1b3482be830259518a3dc42395496a83a70bd7084e5276ddc4",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:telecommunications",
+        "surface_digest": "sha256:20149a6a87b48ff3d27b14eddb762a39e1be6af028ea72a4b12f6fb38d6eecfd",
+        "title": "Telecommunications",
+        "total_bytes": 1020166
+      },
+      {
+        "entrypoint": "kristals/textiles/AI_START_HERE.md",
+        "file_count": 90,
+        "materialization_object_count": 0,
+        "path": "kristals/textiles",
+        "slug": "textiles",
+        "state_logical_commitment": {
+          "digest": "sha256:c0435fd0259ff4ef21c92a7f92a6e64afae8ec1fed3dcde12e66f2ca8a44f095",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:textiles",
+        "surface_digest": "sha256:51046869d482a24ad78161972bf6fe9457a57e1b02db95f0a2ff048b41ddf968",
+        "title": "Textiles",
+        "total_bytes": 6661446
+      },
+      {
+        "entrypoint": "kristals/theatre/AI_START_HERE.md",
+        "file_count": 50,
+        "materialization_object_count": 0,
+        "path": "kristals/theatre",
+        "slug": "theatre",
+        "state_logical_commitment": {
+          "digest": "sha256:5ba691ee29458cc79a2b95c8f3de9dfda1e4ca252c8de4fb1270dcdba78072f6",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:theatre",
+        "surface_digest": "sha256:aca204001e3203ecf93284a4e1616dcf4235ecff1d1cd2b62c5467153a5bbc11",
+        "title": "Theatre",
+        "total_bytes": 12833446
+      },
+      {
+        "entrypoint": "kristals/time/AI_START_HERE.md",
+        "file_count": 27,
+        "materialization_object_count": 0,
+        "path": "kristals/time",
+        "slug": "time",
+        "state_logical_commitment": {
+          "digest": "sha256:a9d9f876c87cfc77e610ea7c2c3da276fed236b4ddfaecb77ffbc523ca38c52c",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:kristal-time",
+        "surface_digest": "sha256:fb2a36843ae9d1e4c488f45cebdf1f5ad9bbdd8df06072b0af08c211eb597f76",
+        "title": "Time",
+        "total_bytes": 491941
+      },
+      {
+        "entrypoint": "kristals/transportation/AI_START_HERE.md",
+        "file_count": 71,
+        "materialization_object_count": 0,
+        "path": "kristals/transportation",
+        "slug": "transportation",
+        "state_logical_commitment": {
+          "digest": "sha256:2d49dd5c0323fe887053453bc05fc9b6e91eeff4349b94cb843ce3f61ead8a7a",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:kristal-transportation",
+        "surface_digest": "sha256:620cc10d6eb3282fd7631005ee1dddc13088bab188e130c2a4a369c858b54f19",
+        "title": "Transportation",
+        "total_bytes": 3591028
+      },
+      {
+        "entrypoint": "kristals/urbanism/AI_START_HERE.md",
+        "file_count": 71,
+        "materialization_object_count": 0,
+        "path": "kristals/urbanism",
+        "slug": "urbanism",
+        "state_logical_commitment": {
+          "digest": "sha256:25bc8a4788b109d3c3244d386b518df3a586b02944e3f8a8b3320f35612c921d",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:kristal-urbanism",
+        "surface_digest": "sha256:a9594c73d4aec9d3279649c229f02819dfd00b39baadc92b0eea45424a5081cf",
+        "title": "Urbanism",
+        "total_bytes": 5265945
+      },
+      {
+        "entrypoint": "kristals/vaticanops/AI_START_HERE.md",
+        "file_count": 580,
+        "materialization_object_count": 0,
+        "path": "kristals/vaticanops",
+        "slug": "vaticanops",
+        "state_logical_commitment": {
+          "digest": "sha256:0af3674eef560da6d3e91f56d12feca3b0dc0b56447b13ec1c314dc8dc7a4575",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:vaticanops",
+        "surface_digest": "sha256:c118711d529592a1578e3f579dfce16444c705a61ce5390ad1bc3e789723009e",
+        "title": "VaticanOps",
+        "total_bytes": 9039766
+      },
+      {
+        "entrypoint": "kristals/vehiclediag/AI_START_HERE.md",
+        "file_count": 30,
+        "materialization_object_count": 3,
+        "path": "kristals/vehiclediag",
+        "slug": "vehiclediag",
+        "state_logical_commitment": {
+          "digest": "sha256:1d35e4a939ea4ab9eb6d28cdef1cff1cf1a8a22cd9299a9417524ee28160190b",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:vehiclediag:state:reference",
+        "surface_digest": "sha256:5bbddb863f9f813e080221a408783f4cbd9482a09d425c6773da145bfbbea220",
+        "title": "VehiculeDiag",
+        "total_bytes": 4167599
+      },
+      {
+        "entrypoint": "kristals/veterinary/AI_START_HERE.md",
+        "file_count": 90,
+        "materialization_object_count": 0,
+        "path": "kristals/veterinary",
+        "slug": "veterinary",
+        "state_logical_commitment": {
+          "digest": "sha256:bf3c1c3b16a3a38e85177352a43c7e768cc4e6b02bed018af1402b5566ff3053",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:kristal-veterinary",
+        "surface_digest": "sha256:7945916e6f7f4af014bb7930f56838969312b50e7e0e58930d8407e78bb6e4fe",
+        "title": "Veterinary",
+        "total_bytes": 9860359
+      },
+      {
+        "entrypoint": "kristals/virology/AI_START_HERE.md",
+        "file_count": 76,
+        "materialization_object_count": 0,
+        "path": "kristals/virology",
+        "slug": "virology",
+        "state_logical_commitment": {
+          "digest": "sha256:f19ab9812d60d79ab76d1b4bc65a066261a05cbc399db365cbe95f54008f97c2",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:kristal-virology",
+        "surface_digest": "sha256:c4f245d9b8a6877609be502ea764cf4b9eb939ccb8a6dfb36885905e15e78631",
+        "title": "Virology",
+        "total_bytes": 2056184
+      },
+      {
+        "entrypoint": "kristals/visualarts/AI_START_HERE.md",
+        "file_count": 48,
+        "materialization_object_count": 0,
+        "path": "kristals/visualarts",
+        "slug": "visualarts",
+        "state_logical_commitment": {
+          "digest": "sha256:d7ae4fe1c31c04a9412e86506ad225ca9eef447ffd50ef099aa26e47fed2155c",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:kristal-visualarts",
+        "surface_digest": "sha256:96d7886fb793fe42c5cd0180a390d28dcd5a33e4415d6a94bf268a413a91c914",
+        "title": "VisualArts",
+        "total_bytes": 11229465
+      },
+      {
+        "entrypoint": "kristals/weather/AI_START_HERE.md",
+        "file_count": 26,
+        "materialization_object_count": 0,
+        "path": "kristals/weather",
+        "slug": "weather",
+        "state_logical_commitment": {
+          "digest": "sha256:7699cd9fdf994b3fc9c6af922060bb9221d0454e6f1d8401f13fa0607e582efb",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:kristal-weather",
+        "surface_digest": "sha256:edb795256d4e555afb5dbed21dd2e10f12f428eb59edbfe247a8bb6206df4da0",
+        "title": "Weather",
+        "total_bytes": 427572
+      },
+      {
+        "entrypoint": "kristals/work/AI_START_HERE.md",
+        "file_count": 71,
+        "materialization_object_count": 0,
+        "path": "kristals/work",
+        "slug": "work",
+        "state_logical_commitment": {
+          "digest": "sha256:acd1041b668e0c53089a018f8f294c1e972d4aefadb4077541ef64e0b47bbbc9",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:kristal-work",
+        "surface_digest": "sha256:7932ffc0d83f239a4c954a5b453a1a6808a05e9bff52a188c61da339b1394178",
+        "title": "Work",
+        "total_bytes": 11474060
+      },
+      {
+        "entrypoint": "kristals/zoology/AI_START_HERE.md",
+        "file_count": 48,
+        "materialization_object_count": 0,
+        "path": "kristals/zoology",
+        "slug": "zoology",
+        "state_logical_commitment": {
+          "digest": "sha256:8d01ff8e0e9574125559dc7f348a5278a81776bb8344c4d4790b4e6df3517a22",
+          "profile": "kristal.state-commitment/jcs-sha256-v1"
+        },
+        "state_ref": "urn:kristal:state:kristal-zoology",
+        "surface_digest": "sha256:b276127b83a146de503bedcae9827cc3966a9e932ede900317904b62ba3747e3",
+        "title": "Zoology",
+        "total_bytes": 31876488
+      }
+    ],
+    "count": 127,
+    "index_digest": "sha256:b3e8c1d4babde56641b8964e1fcd59e2111767ed60ac1f45d831e6c81fdca055",
+    "note": "Derived navigation index for GitHub/AI discovery; not semantic authority."
+  },
+  "member_trees": {
+    "accounting": "74cab8744f341d17c5af8b91c3434929bfce93a8",
+    "aerospace": "625769eee7c495789c24f7b3e5d89fb564ef1d67",
+    "aging": "71517f348adba0a2d4930af0640aabb89493afab",
+    "agriculture": "ed9aa9bbe1e9eaa10dd66cb5e4ecefbe35f6a03e",
+    "ai": "2508138e4dbc3aa728598706e9bd692990988943",
+    "anthropology": "5460a65fb9238a5a5b85099f53617f265136acc5",
+    "architecture": "7bbf24e2ebe7d7391c0d6f0ae188ce466e1255ac",
+    "astronomy": "c039b1e061fd8688ef474f9de2a29bdba3d7ecfe",
+    "atmosphere": "3c71edb7c6c203cf6734708df21dddd5e5cdaa53",
+    "bible": "abc17ca493be889276085d6242dc746436842938",
+    "biodiversity": "52f10f2709c3823cb3fff2967ca3d57f5846d764",
+    "biology": "e8e06313e747a9bde3fa2882f9dd65734f2bbc84",
+    "botany": "922602b5c4d4aaffceb276c4747078dbf65f0a34",
+    "cartography": "93ad7b7903465050427c5f57c910ffc9da50326b",
+    "catho": "0caa6a68ff2555ecf3a17f03f2bd2c1658990684",
+    "chemistry": "aed9db845aa9872df40efeeef54846e580b16825",
+    "civilengineering": "449e6c23803b90649296fddcca3fb2313aa0ab2d",
+    "climate": "6eac5f16bd6478e2e09b75b43a6cf65084ebadc0",
+    "computing": "7a01afef277b67b80375b5125a99aa7589a51656",
+    "controlsystems": "75e15360c6c160f0d16f211acbeb4eb6ce3d6ff1",
+    "cosmology": "07e7946cd2bc78fee71f5b154083d0dc9a3a48e7",
+    "craft": "2102b886ee2ba5b002e4980140a97e3a61cac7a3",
+    "cybersecurity": "523a0db1228204810c03163d88f09abc9dc15ede",
+    "data": "65d13290a6d76adb0ed9c542c527c97f50254a4f",
+    "demography": "4c95d823facad3af77e56de9cc5c8720c6934653",
+    "design": "32ce2ce00b89a3ac0afb211c1b5408726689f604",
+    "development": "7d7910f72f7d0c5776e3dbfd970b230a04174a1e",
+    "disasters": "eefa0cd5b1fe78e13de54b1a2f0f5d462de9756f",
+    "droit-international-global": "9b300b597b81ef33bc5cef76dd9d49e85d0e1e67",
+    "earth": "627946b75daf4325262f865a07782abcf78b2d94",
+    "ecology": "5d078b73a40b17724c3391bfa415c51b87add436",
+    "economics": "1d20b82cdf42bfb10273a0bf251e213456946141",
+    "education": "572f7aff7d285b848cb3f4574b64e5604c428358",
+    "electricalengineering": "660f1779a920a5c975be831727940eae9fd999d9",
+    "electronics": "8b3f95eee9380fa625911a52d611f578dfaace23",
+    "energy": "6bef3947e5aab62a9a49f8aec376acc05f322297",
+    "engineeringconstraints": "8ea577cb3276e48739daff66451c25ed1a6d2302",
+    "epistemology": "ee326e32e9b92871b23dc947ae52f121fbf4848d",
+    "ethics": "a1fa4e40b0dafcb156b67e137df58e3ee054825d",
+    "evolution": "496058e84dffb404e674622edcdda13e84a16130",
+    "finance": "0542478431f0dee751de339e2b77d02223f57d17",
+    "foodbrands": "35462194cd76b506aded98d52396ae39a9a833fe",
+    "foodscience": "0d0386c32ed434d32950e71b7eee555cd372e5bf",
+    "forensics": "de7d12b79c718792b3106dbfa780e485741a32e9",
+    "forestry": "021031fad2a27f49dc7c2812969316549cc8af4f",
+    "fungi": "cc2edca121c1c16793f15a74336957a29b6970d6",
+    "games": "32ac5113e5d5e878ae3881c20d62be4f15deaab3",
+    "genetics": "b7e9fda1dda034c4c586c7ebf04d8d716dcb4425",
+    "geographyspace": "ae277089cc9615e10f21f538618d62a35172664d",
+    "geology": "b6851320b1f857d82f8ad86c5ecc42d69ae6e26d",
+    "governance": "bec0d9fd4b44bf51f57b65ade69fd93819af9745",
+    "hci": "8a739d95fc906a3fb19a2da4a21d44fcf5f0c909",
+    "history": "cd47f4344a1fe472d67d2df4a4f8bd2ab24f7301",
+    "historytech": "2d7b344907af138b8ab34ca24c450af030e504a9",
+    "homecare": "72c1e76fba28b80716de1183c82c6c5d25487fd4",
+    "hospital-ops": "5ca0ebbdedb39ddcd6845d3ebdd4f3dc214aeca8",
+    "humanbody": "c96e6ac33b3a3593d9fc92324f0d8a1304972536",
+    "hydrology": "bc77cfbf0bc9aec69c3ff59f1753e073c7cd2fe3",
+    "infrastructure": "85c940af23086e74893f7b92ae114ab90f70d425",
+    "internet": "c1fb2a3b857a003ad1c62d13edd9fb5859db5072",
+    "k-monetary-system": "efa8fde028dba4a80066697e84adb5e2104893b8",
+    "king-klown-media": "505be3bb3d191aeca9f714165874f5875ec7a3ff",
+    "koa-ecosystem": "f203d6d4a7d533a38ab8455d0b7f4a2161f1532b",
+    "koa-sales-pitch": "eb40e962c7eb3bf7b863942a9a10812ac47766bc",
+    "law": "e8302f83037e8db9663296f216034defd0c650f1",
+    "linguistics": "8fe5efac50cee02acccb71999f83d13deb708b9e",
+    "literature": "835bac7ace6a853e6349a3a0c5e344fa3b23abed",
+    "logic": "e127b79718c7a4aba8246a33927743f4f86d2d82",
+    "logistics": "6adab2fb016ab31e368d197bd2d8e929e914e8bc",
+    "manufacturing": "549a76622e0f2f116c09c56052f365cf6359e50e",
+    "maritime": "9f849c40bb30694f7d851f612bf150e77295b421",
+    "materials": "2bd4c1532d04dccc14d7e2f2fc3bf650eec67c96",
+    "mechanicalengineering": "182f9ba798469f11f580b37723b0ca9e88ffb5c2",
+    "media": "b4205b86bef6536cef05a905a2806e11fa5487e9",
+    "medicine": "7f0d3c368072c40b97486fdad4c08e36100fcd1f",
+    "metrology": "f6fa186c5fc136ddf7da206407d376218e6711b7",
+    "microbiology": "8eebc4da077291cd12174bba440df5b23e4496a5",
+    "mind": "6f1724bfb536864f5c0f3387be4b8fea1d6cd23f",
+    "mineralogy": "d7dd631cfb2e52fae435690de3beaf97f7ce72e0",
+    "music": "14fa47f611d73be7bad2f779b76578e140443941",
+    "mythology": "8afd81582acbd7d9c70088ab43b7c0452d41e41a",
+    "naturalhazards": "fac0fff3546f798b71d1c79dc86a2f738a4d379a",
+    "neuroscience": "fde7f1f6c7c6ee372557226014d0d6476e0c364c",
+    "nutrition": "35fdef8af96a1070be141df776f76636ae0f337a",
+    "ocean": "a1bc250590b0c824a511dff967dee7c9ff79abbc",
+    "organizations": "c5575fc40d6362c01a407ddb31803ffd34d95472",
+    "paleontology": "129f36d28415e0456d93ec81f450d9b1f569f9cb",
+    "pharmacology": "5f275da4b211281719dda0c14dc0b5b032531325",
+    "philosophy": "53133846b0e7f5014ba1cf7a6bc459ada01d19c7",
+    "physics": "de9f479736f9b63df8cd89f57ba6d562359f7d36",
+    "pi-theory": "d59c1abe42c92eb98d70fe57f3f10185b446ec3b",
+    "policeops": "26ffe6d9036a00f4d437f525a03a8f91a7fea415",
+    "pouvoirs-australie": "baf79f3662cb1a3c552b73381aa305ba635210ac",
+    "pouvoirs-canada-quebec": "3f4c5d88c078babbfcd0adb6a998458728d9eb44",
+    "pouvoirs-coree-du-sud": "01ba8ca4a51bb2de10b7fb1d6315e8a7b26ec145",
+    "pouvoirs-finlande": "f1ee58b9d83dd8a719b580143a7a52592875c9f8",
+    "pouvoirs-france": "5a48ddeefa11e36dfe50a56a8bb2d80c80de85c0",
+    "pouvoirs-japon": "fc9ac3487c113749088523aefe192732a8e3472c",
+    "pouvoirs-pays-bas": "6dd52d2f826b5533ed247d599f243f784e6494b6",
+    "power-dynamics": "c7f7ab5a251272ddf1e4e1e2a6543abb2ce5918a",
+    "prime-numbers": "b57c9e0f044fd120bcb06598ce872bb04225d846",
+    "publichealth": "39fa917c5f4a5e58cba0d72e2b8eb6706b234dbb",
+    "recipes": "66d0eaae4435d5fce5866c6e90e2b725a0724831",
+    "religion": "1ccd0c0e2bc226f10445c8b60ee59a576558d4f6",
+    "robotics": "eef7a7b5517b632e16648b0dfbd3bd4d291885b5",
+    "scolqc": "0b789b5bca631bb9e5c7392810f533871072d0f8",
+    "sociology": "2503d923da7f690db116b66112565d5dd440c2a6",
+    "software": "db06cc2d562f643a05e8515065bdd1070128f2e3",
+    "soil": "c6c02ca155458e4e957732d8505fa668803c547a",
+    "solarsystem": "1d907f78dab474a014b36d700e7316e06fe314d1",
+    "sports": "8eed94403f8c23928751cd16d905bc0a5900169c",
+    "standards": "b4082466dc8c8e6b80e5a547ce81d69dd6edd725",
+    "technology": "86624c9f75891e472ec3e3c34af60d42e6ce1aa9",
+    "telecommunications": "db1e81530a505774c61e20d3e05a8faf7075b0a1",
+    "textiles": "efa64e61ad76e56b223178f26b7ca87e0659b5f2",
+    "theatre": "14f1702c1ecc282a7db9413fee3b329da9257140",
+    "time": "6c71d3999ca740fd44513dfa3d6f588d9a0035b4",
+    "transportation": "feba6720a122fe0619993232fb6b5619f1da28a6",
+    "urbanism": "a70e24f3fd4b4085ff541af85a16f61393a942a9",
+    "vaticanops": "0ef348eb4b6b18a211711849afa94ce1c70973a0",
+    "vehiclediag": "a4182cc7f1d8931a4b44c603133a27c9822376a2",
+    "veterinary": "21ba712ecd47a67cca2ecdd11f29727a903826f9",
+    "virology": "c8e11ab1d55f152222aeb2a544ae540a90ebfee9",
+    "visualarts": "352067e740477445105c567151eb18cb8d56f140",
+    "weather": "d2e46face9188d3a93630c139b2c66f103069c66",
+    "work": "9ff7d0bee9ce1cf6635f3db373579b94ce148587",
+    "zoology": "cc252e96ffe621ab4fad9f573126f304bcf11974"
+  }
+}

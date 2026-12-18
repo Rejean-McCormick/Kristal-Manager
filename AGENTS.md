@@ -26,3 +26,8 @@ Les règles historiques et consignes de portée plus étroite du dépôt priment
 <!-- c3-foundations-final-20261204 -->
 ## C3 foundation handoff
 Read `docs/ai/C3_FOUNDATIONS_HANDOFF.md` before cross-component changes. The canonical ecosystem constitution is in Kristal Framework `docs/ai/KRISTAL_ECOSYSTEM_AI_INSTRUCTIONS.md`. Owner adoption and native version-specific contracts remain authoritative. Conversation numbers are not historical software trust-gate names.
+
+
+## Fédération GitHub privée — parcours opérationnel du 18 décembre 2026
+Lire [GITHUB_FEDERATION_MANAGER.md](docs/GITHUB_FEDERATION_MANAGER.md) puis [FEDERATED_DOCUMENTATION.md](docs/FEDERATED_DOCUMENTATION.md).
+Utiliser le registre local Manager vérifié pour résoudre les destinations; ne pas inférer de routage à partir des noms ni divulguer sa cartographie privée. Avant une copie locale, vérifier l'adoption des manifestes hôtes Bootstrap et le plan. Avant une mise à jour documentaire des clones, poser d'abord Bootstrap; une projection générée ne vaut ni qualification ni autorisation. Le moteur public historique reste distinct.

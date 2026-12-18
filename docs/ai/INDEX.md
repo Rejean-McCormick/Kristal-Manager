@@ -41,3 +41,9 @@
 
 Read [migration-sauvegardes-et-retention.md](../04-donnees/migration-sauvegardes-et-retention.md). Réutiliser les archives locales vérifiées; conserver les responsabilités de rétention et de reprise chez les propriétaires. This is a documentary design, not an adopted contract or new qualified capability.
 <!-- operations-documentary-03-20261211:end -->
+
+
+## Fédération d'hébergement GitHub — 18 décembre 2026
+- [Parcours opérationnel fédéré](../GITHUB_FEDERATION_MANAGER.md) — registre, observation, routage, copie gardée.
+- [Documentation des hôtes](../FEDERATED_DOCUMENTATION.md) — projections privées dérivées, jamais une nouvelle autorité.
+L'ancien parcours mono-collection ne définit plus le routage de la flotte privée; il demeure distinct et garde ses contrôles historiques.

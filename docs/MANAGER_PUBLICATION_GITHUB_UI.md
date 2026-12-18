@@ -1,9 +1,10 @@
 # Publier sur GitHub depuis Kristal-Manager
 
+> **Navigation actuelle (18 décembre 2026) :** ce document conserve le parcours historique vers les collections public/privé. Pour la nouvelle flotte, utiliser [GitHub Federation](GITHUB_FEDERATION_MANAGER.md). Ne pas remplacer automatiquement l'ancienne destination dans les gates C1/C2/C3. Aucun résultat local ni règle documentaire ne constitue une autorisation GitHub.
+
 ## Parcours intégré
 
-Dans `Kristal-Manager.pyw`, ouvrir **Publier sur GitHub…** dans la barre d'actions
-ou dans le menu Actions. La fenêtre permet la **sélection explicite** des
+Dans `Kristal-Manager.pyw`, ouvrir **Actions → Historic collection / Controlled publication…** (le bouton principal **GitHub Federation…** ouvre le nouveau parcours distinct). La fenêtre permet la **sélection explicite** des
 Kristals dans `locals`, sans créer de liens Windows ni modifier les sources.
 
 1. **Préparer la collection privée** : utilise le Kit existant

@@ -25,3 +25,6 @@ build-backend = "setuptools.build_meta"
 where = ["."]
 include = ["kristal_manager*"]
 exclude = ["data*", "rapports*", "catalogue*", "tests*", "tools*"]
+
+[tool.setuptools.package-data]
+kristal_manager = ["reference/**/*.json", "reference/*.json", "*.json"]

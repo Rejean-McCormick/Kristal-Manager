@@ -110,8 +110,18 @@ def main(argv=None):
     p.add_argument('--semantic-id',help='Optional exact semantic ID filter')
     p.add_argument('--limit',type=int,default=30)
     p.add_argument('--offset',type=int,default=0)
+    from .github_federation import add_parser as federation_parser
+    federation_parser(sub.add_parser('github-federation', help='Private multi-repository registry and locally staged transfers'))
     args=parser.parse_args(argv)
     try:
+        if args.command=='github-federation':
+            from .github_federation import dispatch
+            try:
+                result=dispatch(args)
+            except (KeyError, TypeError) as exc:
+                raise ManagerError('Métadonnées fédérées invalides') from exc
+            print(json.dumps(result,ensure_ascii=False,indent=2))
+            return 3 if result.get('blocked') else 0
         if args.command=='reconcile-semantic-observatory':
             from .semantic_reconciliation_v515 import reconcile_semantic_inventory
             result=reconcile_semantic_inventory(args.source_db,args.review_db,args.report)

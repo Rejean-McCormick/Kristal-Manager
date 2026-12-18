@@ -229,7 +229,8 @@ class ManagerWindow(tk.Tk):
         actions.add_command(label='Catalog all Kristals in folder', command=self.start_catalog_all)
         actions.add_command(label='Global analysis (Arketype / UNESCO / diK)…', command=self.open_global_center)
         actions.add_command(label='Open content HTML overview…', command=self.open_content_overview)
-        actions.add_command(label='Transfer Kristals (local) / Public publication…', command=self.open_publication)
+        actions.add_command(label='GitHub Federation (private)…', command=self.open_federation)
+        actions.add_command(label='Historic collection / Controlled publication…', command=self.open_publication)
         actions.add_separator()
         actions.add_command(label='UNESCO classification audit…', command=self.open_classification_audit)
         actions.add_command(label='Normalize folders in batch…', command=self.open_batch_rename)
@@ -289,7 +290,7 @@ class ManagerWindow(tk.Tk):
         self.scan_button.pack(side='left', padx=(7, 0))
         self.global_analysis_button = ttk.Button(pathline, text='Global analysis…', command=self.open_global_center)
         self.global_analysis_button.pack(side='left', padx=(7, 0))
-        self.publication_button = ttk.Button(pathline, text='Transfer Kristals…', command=self.open_publication)
+        self.publication_button = ttk.Button(pathline, text='GitHub Federation…', command=self.open_federation)
         self.publication_button.pack(side='left', padx=(7, 0))
         self.path_var.trace_add('write', self._path_changed)
         ttk.Label(source, text='The path above controls global scans. Cataloging the selected Kristal is a separate action.',
@@ -1758,6 +1759,11 @@ class ManagerWindow(tk.Tk):
             self.log('SUCCESS', f'Private Konstellation preview created: {dest}')
         except Exception as exc:
             self._fail('Konstellation export', exc, diagnostic=traceback.format_exc())
+
+    def open_federation(self):
+        if self.busy:return
+        from .github_federation_panel import FederationPanel
+        FederationPanel(self, self.path_var.get())
 
     def open_publication(self):
         if self.busy:return

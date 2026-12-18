@@ -50,3 +50,7 @@ Exceptions transformées à la frontière en `INPUT_INVALID`, `ENGINE_MISSING`, 
 ## Politique d'écriture
 
 Les commandes `scan`, `analyze`, `diagnose`, `search`, `import-history` sont non-canoniques. Un éventuel `apply_patch` futur nécessite un autre port, un plan de modifications, des sauvegardes, une approbation et une vérification Kit; jamais un simple changement d'état de `ObservationStore`.
+
+
+## Frontière de la fédération privée
+`github_federation` résout les destinations depuis le registre vérifié et prépare les opérations locales. `github_federation_docs` ne produit qu'une projection documentaire et n'invente aucune identité hôte. Les écritures publiques, la qualification, la mise en production et la publication demeurent des opérations distinctes et autorisées. [Documentation des hôtes](../FEDERATED_DOCUMENTATION.md).

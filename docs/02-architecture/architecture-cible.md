@@ -40,3 +40,7 @@ flowchart TB
 Single process pour Manager, subprocess contrôlé pour Diag, SQLite local, WAL si environnement compatible et migration safe. Les sorties sont hors `locals` et peuvent être reconstruites. Une panne du catalogue ne détruit ni les Kristals ni les preuves de diagnostic.
 
 Voir [frontières](frontieres-et-ports.md), [modèle central](../04-donnees/stockage-sqlite.md), [séquences](sequences-et-cas-limites.md) et [ADR 0001](../11-decisions/0001-monolithe-modulaire.md).
+
+
+## Actualisation d'hébergement (18 décembre 2026)
+Le routage privé n'est plus limité à une collection unique. Manager possède la projection opérationnelle du registre fédéré, issue d'index Git commités et du contrôle de leurs identités. Le Kit conserve ses surfaces de lecture; Bootstrap possède l'identité de chaque hôte; le Framework et les qualificateurs conservent leurs autorités. Le dépôt public historique et ses gates demeurent distincts. [Parcours fédéré](../GITHUB_FEDERATION_MANAGER.md).

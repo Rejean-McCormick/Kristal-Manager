@@ -195,9 +195,10 @@ def _git(checkout,*args):
     return r.stdout.decode('utf-8','strict').strip()
 
 
-def _private_checkout(root):
-    if root.name.casefold()!='kristal-private' or not root.is_dir() or root.is_symlink():
-        _err('Destination attendue : checkout local kristal-private')
+def _private_checkout(root, expected_repository=None):
+    expected_name = expected_repository.split('/')[-1] if expected_repository else 'kristal-private'
+    if root.name.casefold()!=expected_name.casefold() or not root.is_dir() or root.is_symlink():
+        _err('Destination attendue : checkout local '+expected_name)
     if Path(_git(root,'rev-parse','--show-toplevel')).resolve()!=root:
         _err('Destination must be exact root of its Git repository')
     if _git(root,'status','--porcelain=v1','--untracked-files=all'):
@@ -206,7 +207,8 @@ def _private_checkout(root):
     push=_git(root,'remote','get-url','--push','origin')
     if origin!=push:_err('Push remote and origin differ')
     m=GITHUB.fullmatch(origin)
-    if not m or m.group(1).split('/')[-1].casefold()!='kristal-private':
+    if not m or (m.group(1).casefold()!=expected_repository.casefold() if expected_repository
+                 else m.group(1).split('/')[-1].casefold()!='kristal-private'):
         _err('Private GitHub remote not recognized; network access not verified')
     node=_json(root/'.kristal/node.json')
     binding=_json(root/'.kristal/bindings/github.json')
@@ -230,14 +232,14 @@ def _private_checkout(root):
     return _git(root,'rev-parse','HEAD'),origin
 
 
-def plan_private_sync(*, candidate: Path, checkout: Path, slugs: list[str]):
+def plan_private_sync(*, candidate: Path, checkout: Path, slugs: list[str], expected_repository=None):
     candidate=Path(candidate).expanduser().resolve(strict=True)
     checkout=Path(checkout).expanduser().resolve(strict=True)
     if candidate==checkout or candidate.is_relative_to(checkout) or checkout.is_relative_to(candidate):
         _err('Candidat et clone doivent être séparés')
     if not slugs or len(slugs)!=len(set(slugs)) or any(not isinstance(s,str) or not SLUG.fullmatch(s) for s in slugs):
         _err('Sélection explicite de slugs uniques exigée')
-    head, origin=_private_checkout(checkout)
+    head, origin=_private_checkout(checkout, expected_repository)
     idx=_validate_collection(candidate)
     selected={s for s in slugs}
     if set(row['slug'] for row in idx['kristals'])!=selected:
@@ -285,8 +287,8 @@ def plan_private_sync(*, candidate: Path, checkout: Path, slugs: list[str]):
             'warning':'Private visibility declared locally only: confirm GitHub ACLs before manual synchronization.'}
 
 
-def apply_private_sync(*,candidate:Path,checkout:Path,slugs:list[str],expected_token:str,allow_retire:bool=False):
-    plan=plan_private_sync(candidate=candidate,checkout=checkout,slugs=slugs)
+def apply_private_sync(*,candidate:Path,checkout:Path,slugs:list[str],expected_token:str,allow_retire:bool=False,expected_repository=None):
+    plan=plan_private_sync(candidate=candidate,checkout=checkout,slugs=slugs,expected_repository=expected_repository)
     if not expected_token or expected_token!=plan['plan_token']:
         _err('Prévisualisation périmée ; relancer la simulation avant toute écriture')
     if plan['retire_count'] and not allow_retire:

@@ -14,7 +14,9 @@
 
 **Mise à jour historique des icônes (19 h 24) :** `MISE_A_JOUR_ICONES_1924.md` est absent de la capture. Voir [le guide actuel des autorisations et limites](docs/LOCAL_FOLDER_ICONS_OPT_IN.md). L’ancien récit de livraison n’est pas restauré sans source authentique.
 
-**Local content update:** `0.1.0-alpha.15` · **Framework target:** `10.0.0-draft.3.2` · **Operational status:** **read-only inventory and content catalogue available; GitHub synchronization disabled**.
+**Historical local-content update:** `0.1.0-alpha.15` · **Framework target in that historical delivery:** `10.0.0-draft.3.2`.
+
+**Current operational supplement (2026-12-18; scoped operator evidence):** Manager federation installed and its registry constructed with remote checks: **45 private hosting repositories / 127 Kristals**, 11 federation tests passed on Windows. Local inventory, catalogue, controlled candidate staging and private-copy planning are available. Private copy still requires Bootstrap host manifests and the existing validation gates. The old generic remote sync backend is not restored; automated GitHub publication, qualification and activation are not inferred. See [federated Manager](docs/GITHUB_FEDERATION_MANAGER.md) and [documentation maintenance](docs/FEDERATED_DOCUMENTATION.md).
 
 Kristal Manager owns the operational inventory of **existing** Kristal workspaces and, when independently restored and qualified, should orchestrate controlled GitHub v10 read-surface synchronization. It does **not** own the semantic interpretation of knowledge, the archetype library, domain qualifications, or publication/activation.
 
@@ -136,10 +138,10 @@ A successful check does **not** qualify claims or authorize network exposure. Sy
 | Local-only policy-minimized JSON export | **Implemented** |
 | Standalone offline HTML inventory viewer | **Implemented** |
 | C2 signed grant / per-revision qualification verifier | **Included** from Bootstrap's candidate verifier; independent security tests run |
-| Kit readiness and read-surface invocation | **NOT RESTORED**; see docs |
+| Legacy Kit readiness/read-surface invocation | Historical backend **NOT RESTORED**; current guarded staging uses the Kit read-surface path |
 | C1, C2 and C3 interoperability end-to-end | **NOT VERIFIED** |
-| Local migration, preparation of publish requests | **BLOCKED**, original implementation unavailable |
-| GitHub sync / batch sync / full backup | **BLOCKED**, no remote mutation performed |
+| Legacy local migration / preparation of publish requests | Historical implementation **BLOCKED**; no generic migration or public authorization inferred |
+| Legacy generic GitHub sync / batch sync / full backup | Historical backend **BLOCKED**; separate federated read/clone/route/local-copy path documented below, no automatic push |
 | Live GitHub state, remote branch protections, Windows interactive GUI | **NOT VERIFIED** |
 
 ## Tests
@@ -231,11 +233,11 @@ It never deletes modified files or recursively scans workspaces.
 Old package-manifest evidence is archived in `docs/snapshots/`; the new
 root package manifest is regenerated for this distribution.
 
-**Private collection staging (historical reference):** the former guide `docs/PRIVATE_STAGE_C3.md` is missing from the capture, and no corresponding `stage-public-candidate` tool was identified there. Its existence, availability and C3 qualification **are not established by this README**. Refer to [the documentation reconciliation](docs/README_LINKS_RECONCILIATION_2026-11-23.md). No Git push is authorized.
+**Private collection staging:** The historical guide `docs/PRIVATE_STAGE_C3.md` remains unavailable in the November capture. The December code contains `stage-public-candidate` and federated `stage` / `sync-local` paths; use the current [federation guide](docs/GITHUB_FEDERATION_MANAGER.md). This does not establish C3 qualification or authorize Git push. The [November reconciliation](docs/README_LINKS_RECONCILIATION_2026-11-23.md) remains historical evidence.
 
 ## Publication GitHub depuis le Manager — documentation à qualifier
 
-La page [Interface de publication GitHub](docs/MANAGER_PUBLICATION_GITHUB_UI.md) décrit une interface et des garde-fous C1/C2/C3. **Elle ne constitue pas une preuve que le parcours fonctionne dans cette capture.** Le statut opérationnel indiqué au début de ce README demeure : **synchronisation GitHub désactivée**, mutations distantes bloquées tant que le moteur et ses contrôles ne sont pas restaurés et qualifiés. Ne lancer aucune publication sur la seule foi de ce guide. Voir [la réconciliation du 23 novembre](docs/README_LINKS_RECONCILIATION_2026-11-23.md).
+La page [Interface de publication GitHub](docs/MANAGER_PUBLICATION_GITHUB_UI.md) décrit le **parcours historique et distinct** vers `kristal-public` / `kristal-private`, sous garde C1/C2/C3. Le parcours quotidien fédéré utilise maintenant [GitHub Federation](docs/GITHUB_FEDERATION_MANAGER.md) : destinations privées, prévisualisation et transferts locaux gardés. Il ne réactive pas le moteur historique bloqué et ne confère aucune autorisation de publication.
 
 ### Scan global détaillé des champs — 2026-11-01
 
@@ -246,3 +248,14 @@ py -3 -m kristal_manager.unified.cli scan-global --root C:\mycode\Kristal\locals
 Ce parcours produit un ZIP horodaté avec les valeurs présentes et les champs manquants. Il ne remplace pas une validation sémantique et ne touche pas les canons. Voir `docs/13-implementation-vnext/scan-global-champs.md`.
 
 > **Final-system Branch 03 alignment (2026-11-09):** See [the release/distribution/exploration integration note](docs/FINAL_SYSTEM_BRANCH03.md). The seven-owner pipeline is a target with independently gated qualification, permission, packaging and readers. This source snapshot does not authorize public publication or deployment.
+
+
+## Fédération GitHub privée — parcours courant (18 décembre 2026)
+
+- [Registre fédéré et opérations Manager](docs/GITHUB_FEDERATION_MANAGER.md).
+- [Documentation générée des hôtes](docs/FEDERATED_DOCUMENTATION.md).
+- Le registre local vérifié route 127 Kristals vers 45 dépôts.
+- Le Bootstrap doit poser les identités hôtes avant les transferts locaux et avant l'application des README fédérés.
+- Le nouveau parcours ne publie pas, ne réécrit pas le canon et ne change pas les ACL.
+
+Le rapport d'installation Manager fourni par l'opérateur confirme 11/11 tests et `REGISTRY_CREATED`. Le premier patch Bootstrap a été restauré après un test de chemin incompatible Windows; le correctif portable est livré séparément et sa réussite réelle reste à constater sur le poste.

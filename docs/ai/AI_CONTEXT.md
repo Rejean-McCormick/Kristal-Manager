@@ -43,3 +43,7 @@
 - [`pyproject.toml`](../../pyproject.toml) — Entrées Python.
 - [`kristal_manager/__main__.py`](../../kristal_manager/__main__.py) — CLI.
 - [`DEMARRER-CENTRE-UNIFIE.cmd`](../../DEMARRER-CENTRE-UNIFIE.cmd) — Centre unifié.
+
+
+## Contexte fédéré (observations opérateur, 18 décembre 2026)
+Le registre Manager construit après migration a confirmé 45 dépôts privés et 127 Kristals, avec 11 tests Windows réussis. Vérifier le registre, le HEAD, les identités et les ACL au moment de l'action. Les collections techniques autonomes n'usurpent pas le state_ref sémantique. Bootstrap reste propriétaire des manifestes hôtes; les transferts et la pose documentaire attendent son adoption. Préserver le dépôt historique, les qualifications et les contrats versionnés. Voir [le guide](../GITHUB_FEDERATION_MANAGER.md) et [les projections documentaires](../FEDERATED_DOCUMENTATION.md).

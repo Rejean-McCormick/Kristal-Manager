@@ -45,7 +45,7 @@ class UnifiedControlCenter(tk.Toplevel):
         for text,callback in (
             ('1 · Inventorier',self.inventory),('2 · Analyser',self.analyze),
             ('3 · Diagnostiquer (V9)',self.diagnose),('Scan global + champs',self.full_scan),('Importer ARK',self.import_ark),
-            ('Importer Diag',self.import_diag),('Exporter l’état',self.export),('Actualiser',self.refresh)):
+            ('Importer Diag',self.import_diag),('Exporter l’état',self.export),('Actualiser',self.refresh),('GitHub',self.open_federation)):
             button=ttk.Button(bar,text=text,command=callback);button.pack(side='left',padx=(0,6));self.actions.append(button)
         self.stop_button=ttk.Button(bar,text='Arrêter après le Kristal courant',command=self.stop_batch,state='disabled')
         self.stop_button.pack(side='right')
@@ -77,6 +77,11 @@ class UnifiedControlCenter(tk.Toplevel):
         ttk.Button(buttons,text='Contrôler la base',command=self.check_index).pack(side='right')
         ttk.Label(shell,text='Les résultats V9 ne certifient pas v11. Arketype et UNESCO restent des observations/propositions.',
                   wraplength=1160).pack(anchor='w',pady=(10,0))
+
+    def open_federation(self):
+        if self.busy:return
+        from ..github_federation_panel import FederationPanel
+        FederationPanel(self, self.root)
 
     def _begin(self,label,fn):
         if self.busy:return
