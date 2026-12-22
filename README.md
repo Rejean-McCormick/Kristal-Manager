@@ -1,3 +1,7 @@
+<!-- current-federation-r9 -->
+> **2026-12-21 — Fédération courante R9 (candidat privé).** Kristal Manager coordonne les 45 dépôts; aucune traduction de documents; aucune publication. [Contrat et procédure R9](docs/FEDERATION_CURRENT_R9.md). Les qualifications et procédures historiques restent circonscrites à leurs générations.
+<!-- /current-federation-r9 -->
+
 <!-- koa-multilingual-v6-20261129:begin -->
 > **Référence de développement multilingue :** [Architecture multilingue du dépôt](docs/MULTILINGUE_ARCHITECTURE.md). Elle décrit le fonctionnement cible achevé et prévaut sur les anciennes orientations linguistiques. Les [adaptations et vérifications du code](docs/CODE_A_METTRE_A_JOUR_MULTILINGUE.md) sont suivies séparément. Les états de version, preuves historiques, verrous et contrats d’exécution propriétaires restent inchangés.
 <!-- koa-multilingual-v6-20261129:end -->

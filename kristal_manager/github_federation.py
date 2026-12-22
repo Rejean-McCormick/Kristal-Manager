@@ -58,7 +58,8 @@ def default_registry():
 
 
 def default_clones():
-    return Path.home() / 'Kristal-GitHub'
+    # Checkout-relative default; explicit override for installed deployments.
+    return Path(os.environ.get('KRISTAL_FEDERATION_CLONES', str(Path(__file__).resolve().parents[2] / 'Kristal-GitHub'))).expanduser()
 
 
 def _link(p):
