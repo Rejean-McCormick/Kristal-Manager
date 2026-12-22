@@ -187,9 +187,31 @@ class GlobalAnalysisPanel(tk.Toplevel):
         try:
             logo_path = self.manager._asset_path('logo_header.png')
             self._analysis_logo = tk.PhotoImage(file=str(logo_path))
-            ttk.Label(heading, image=self._analysis_logo).pack(side='left', padx=(0, 12))
         except (tk.TclError, OSError):
             self._analysis_logo = None
+        from tkinter import messagebox as wormhole_dialog
+
+        def open_wormhole():
+            url = "http://127.0.0.1:47653/"
+            try:
+                if webbrowser.open_new_tab(url):
+                    return
+            except (OSError, webbrowser.Error):
+                pass
+            wormhole_dialog.showerror("Wormhole", f"No browser opened. Open this address manually.\n{url}", parent=heading)
+
+        def wormhole_enter(_event):
+            wormhole_button.invoke()
+            return "break"
+
+        wormhole_button = tk.Button(
+            heading, image=self._analysis_logo, text="Open Wormhole" if self._analysis_logo else "kOA · Open Wormhole",
+            takefocus=True, cursor="hand2", relief="flat", bd=0, highlightthickness=2,
+            bg="#eaf3f0", activebackground="#eaf3f0", highlightbackground="#eaf3f0", highlightcolor="#125C58",
+            command=open_wormhole,
+        )
+        wormhole_button.bind("<Return>", wormhole_enter)
+        wormhole_button.pack(side="left", padx=(0, 12))
         ttk.Label(heading, text='Analysis Center · Inventory, content, Arketype, UNESCO and diagnostics',
                   style='H2.TLabel').pack(side='left', anchor='w')
         ttk.Label(top, text='Source: folder shown in the main window. Local analysis only: no Git, GitHub or publication. Proposals do not grant qualification.',

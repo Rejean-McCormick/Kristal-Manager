@@ -268,9 +268,31 @@ class ManagerWindow(tk.Tk):
         heading.pack(fill='x')
         try:
             self._logo_image = tk.PhotoImage(file=str(self._asset_path('logo_header.png')))
-            ttk.Label(heading, image=self._logo_image, style='BrandHeader.TLabel').pack(side='left', padx=(0, 15))
         except (tk.TclError, OSError):
             self._logo_image = None
+        from tkinter import messagebox as wormhole_dialog
+
+        def open_wormhole():
+            url = "http://127.0.0.1:47653/"
+            try:
+                if webbrowser.open_new_tab(url):
+                    return
+            except (OSError, webbrowser.Error):
+                pass
+            wormhole_dialog.showerror("Wormhole", f"No browser opened. Open this address manually.\n{url}", parent=heading)
+
+        def wormhole_enter(_event):
+            wormhole_button.invoke()
+            return "break"
+
+        wormhole_button = tk.Button(
+            heading, image=self._logo_image, text="Open Wormhole" if self._logo_image else "kOA · Open Wormhole",
+            takefocus=True, cursor="hand2", relief="flat", bd=0, highlightthickness=2,
+            bg=BRAND_TINT, activebackground=BRAND_TINT, highlightbackground=BRAND_TINT, highlightcolor="#125C58",
+            command=open_wormhole,
+        )
+        wormhole_button.bind("<Return>", wormhole_enter)
+        wormhole_button.pack(side="left", padx=(0, 15))
         names = ttk.Frame(heading, style='BrandHeader.TFrame')
         names.pack(side='left', fill='x', expand=True)
         ttk.Label(names, text='Kristal Manager', style='Title.TLabel').pack(anchor='w')

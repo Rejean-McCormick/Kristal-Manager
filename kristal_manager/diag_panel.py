@@ -48,9 +48,32 @@ class DiagnosticPanel(tk.Toplevel):
         header.pack(fill='x')
         try:
             self._brand_icon = tk.PhotoImage(file=str(Path(__file__).resolve().parent / 'assets' / 'logo_header.png'))
-            tk.Label(header, image=self._brand_icon, bg='#eaf3f0').pack(side='left', padx=(0, 12))
         except (tk.TclError, OSError):
             self._brand_icon = None
+        import webbrowser
+        from tkinter import messagebox as wormhole_dialog
+
+        def open_wormhole():
+            url = "http://127.0.0.1:47653/"
+            try:
+                if webbrowser.open_new_tab(url):
+                    return
+            except (OSError, webbrowser.Error):
+                pass
+            wormhole_dialog.showerror("Wormhole", f"No browser opened. Open this address manually.\n{url}", parent=header)
+
+        def wormhole_enter(_event):
+            wormhole_button.invoke()
+            return "break"
+
+        wormhole_button = tk.Button(
+            header, image=self._brand_icon, text="Open Wormhole" if self._brand_icon else "kOA · Open Wormhole",
+            takefocus=True, cursor="hand2", relief="flat", bd=0, highlightthickness=2,
+            bg="#eaf3f0", activebackground="#eaf3f0", highlightbackground="#eaf3f0", highlightcolor="#125C58",
+            command=open_wormhole,
+        )
+        wormhole_button.bind("<Return>", wormhole_enter)
+        wormhole_button.pack(side="left", padx=(0, 12))
         tk.Label(header, text='Kristal Diagnostic', bg='#eaf3f0', fg=PALETTE,
                  font=('Segoe UI', 19, 'bold')).pack(anchor='w')
         tk.Label(header, text=self.row.get('title', 'Kristal'), bg='#eaf3f0',
