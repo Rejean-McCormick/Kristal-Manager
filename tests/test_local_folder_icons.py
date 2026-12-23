@@ -4,6 +4,7 @@ Uses the Node local server on localhost; no Windows shell invocation is required
 checking read-only scan, disabled writes, or explicit .ico / desktop.ini output.
 """
 import hashlib
+import os
 import json
 import shutil
 import subprocess
@@ -36,8 +37,11 @@ def _post(url, suffix, data, content_type):
 
 
 def _run_server(root, apply=False):
-    cmd = ['node', str(SERVER), '--locals', str(root)] + (['--enable-local-apply'] if apply else [])
-    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    cmd = ['node', str(SERVER), '--locals', str(root), '--headless'] + (['--enable-local-apply'] if apply else [])
+    # Reports live beside the throwaway workspace. No browser or Explorer.
+    env = dict(os.environ, LOCALAPPDATA=str(root.parent / (root.name + "-icon-test-reports")))
+    p = subprocess.Popen(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                         text=True, encoding="utf-8")
     try:
         for _ in range(15):
             line = p.stdout.readline()

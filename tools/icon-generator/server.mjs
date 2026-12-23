@@ -13,6 +13,9 @@ const args = process.argv.slice(2);
 const manualMode = args.includes('--manual');
 function argValue(name){ const i=args.indexOf(name); return i>=0 && args[i+1] ? args[i+1] : null; }
 const localsMode = !!argValue('--locals');
+// A local automation run still validates and writes opt-in icon files, but
+// must not start a browser or ask the desktop shell to change attributes.
+const headless = localsMode && args.includes('--headless');
 const localApplyEnabled = localsMode && args.includes('--enable-local-apply');
 const collectionRoot = path.resolve(localsMode ? argValue('--locals') : (argValue('--collection') || process.env.KRISTAL_COLLECTION_ROOT || DEFAULT_COLLECTION));
 const registryRoot = localsMode ? path.join(process.env.LOCALAPPDATA || path.join(os.homedir(), '.config'), 'Kristal-Manager', 'icon-reports') : path.join(collectionRoot, '_registry');
@@ -215,13 +218,13 @@ function infoTip(entry){
   return tip;
 }
 function clearDesktopIniAttributes(ini){
-  if(process.platform!=='win32' || !isFile(ini)) return;
+  if(headless || process.platform!=='win32' || !isFile(ini)) return;
   // desktop.ini is normally Hidden/System and may also be Read-only.
   // Node can receive EPERM while truncating a Read-only file, so make it writable first.
   run('attrib',['-r','-h','-s',ini]);
 }
 function restoreDesktopIniAttributes(ini){
-  if(process.platform!=='win32' || !isFile(ini)) return;
+  if(headless || process.platform!=='win32' || !isFile(ini)) return;
   // Keep it writable for future regenerations, but restore the Windows shell attributes.
   run('attrib',['+h','+s',ini]);
 }
@@ -260,7 +263,7 @@ function applyDesktopIni(entry,filename){
     restoreDesktopIniAttributes(ini);
   }
 
-  if(process.platform==='win32'){
+  if(!headless && process.platform==='win32'){
     // Required for Explorer to honor folder customization from desktop.ini.
     run('attrib',['+r',dir]);
   }
@@ -285,7 +288,7 @@ function readBody(req,max=8*1024*1024){
   return new Promise((resolve,reject)=>{let chunks=[],n=0;req.on('data',c=>{n+=c.length;if(n>max){reject(new Error('payload_too_large'));req.destroy();}else chunks.push(c);});req.on('end',()=>resolve(Buffer.concat(chunks)));req.on('error',reject);});
 }
 function refreshExplorer(){
-  if(process.platform!=='win32') return;
+  if(headless || process.platform!=='win32') return;
   try{spawnSync('ie4uinit.exe',['-show'],{windowsHide:true,timeout:10000,stdio:'ignore'});}catch{}
 }
 
@@ -367,6 +370,7 @@ function listen(){
     else if(scanSummary?.warning) console.log(`Scan:       avertissement: ${scanSummary.warning}`);
     console.log(preparation.log||'');
     console.log(`Ouverture:  ${url}`);
+    if(headless) return;
     if(process.platform==='win32') spawn('cmd',['/c','start','',url],{detached:true,stdio:'ignore'}).unref();
     else if(process.platform==='darwin') spawn('open',[url],{detached:true,stdio:'ignore'}).unref();
   });
