@@ -23,6 +23,7 @@ def _paths(root:Path, limit:int=300):
     for child in [root]:
         seen.append(child)
     # Never recurse arbitrarily into large D: or repo trees.
+    last=[]
     for layer in range(2):
         extra=[]
         for parent in seen if layer==0 else last:

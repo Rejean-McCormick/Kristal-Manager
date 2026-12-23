@@ -108,7 +108,9 @@ class UI(tk.Tk):
      try:
       id=json.loads(proc.stdout)['campaign'];self.after(0,lambda:self.campaign.set(id))
      except (KeyError,ValueError):pass
-   except Exception as e:self.after(0,lambda:self.append('ERREUR: '+repr(e)))
+   except Exception as e:
+     message='ERREUR: '+repr(e)
+     self.after(0,lambda message=message:self.append(message))
    finally:self.after(0,lambda:setattr(self,'busy',False))
   threading.Thread(target=worker,daemon=True).start()
 

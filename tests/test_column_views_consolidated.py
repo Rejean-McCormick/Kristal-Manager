@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import os
 import time
+from pathlib import Path
 
 import pytest
 
@@ -41,7 +42,8 @@ def test_display_uses_live_workspace_title_not_folder_name():
 
 def test_historic_editorial_remarks_are_strictly_matched_to_current_proposal():
     # The AI triage is documentary evidence only. No stored UNESCO code changes.
-    source = json.load(open(__file__.replace('tests/test_column_views_consolidated.py', 'data/ai_review_priorities_2026-11-04.json'),encoding='utf-8'))
+    path = Path(__file__).resolve().parents[1] / 'data' / 'ai_review_priorities_2026-11-04.json'
+    source = json.loads(path.read_text(encoding='utf-8'))
     sample = next(x for x in source['unesco_disagreements'] if x['title'] == 'SolarSystem')
     row = {'state_ref':sample['state_ref'], 'proposed_unesco':sample['suggested_code'],
            'qualification_evidence':{'metadata_source':'LIVE_WORKSPACE',

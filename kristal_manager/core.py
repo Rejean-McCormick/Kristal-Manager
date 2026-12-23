@@ -205,8 +205,10 @@ def merge_scan(config: dict, rows: list[dict]) -> dict:
 
 def load_manager_config(path: Path|str, workspace_root: Path|str) -> dict:
     data=_read_json(_path(path))
-    return {'format':REGISTRY_FORMAT,'roots':[str(_path(workspace_root)/'locals')],
-            'entries':[],**data,'format':REGISTRY_FORMAT}
+    config={'format':REGISTRY_FORMAT,'roots':[str(_path(workspace_root)/'locals')],
+            'entries':[],**data}
+    config['format']=REGISTRY_FORMAT
+    return config
 
 def sanitize_repo_name(title: str) -> str:
     return re.sub(r'-+','-',re.sub(r'[^\w-]+','-',title.strip(),flags=re.ASCII)).strip('-')

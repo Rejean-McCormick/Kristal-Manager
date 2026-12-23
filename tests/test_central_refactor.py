@@ -112,7 +112,6 @@ def test_capability_change_marks_previous_pass_stale(tmp_path):
 def test_legacy_import_never_becomes_current_pass(tmp_path):
     root=workspace(tmp_path)
     db=tmp_path/'ops.sqlite3'
-    import csv
     csv_path=tmp_path/'BILAN.csv'
     with csv_path.open('w',encoding='utf-8-sig',newline='') as file:
         writer=csv.DictWriter(file,fieldnames=['Kristal','Profil','Verdict','Rapport'],delimiter=';')

@@ -11,11 +11,11 @@ ROOT = Path(gui.__file__).resolve().parent
 
 def test_main_and_secondary_buttons_have_english_labels():
     expected = {
-        'gui.py': ['Global analysis…', 'Transfer Kristals…', 'Manage local folder icons…'],
+        'gui.py': ['Global analysis…', 'GitHub Federation…', 'GitHub Federation (private)…',
+                   'Historic collection / Controlled publication…', 'Manage local folder icons…'],
         'global_panel.py': ['Scan and analyze Kristals', 'Run folder diagnostics (V9)',
                             'Copy results for ChatGPT', 'Review register…'],
         'review_panel.py': ['Record a local decision…', 'Review status'],
-        'publication_panel.py': ['Local transfer — selected Kristals', 'PUBLIC · Verify C1/C2'],
         'archetype_panel.py': ['Inspect selected Kristal'],
         'bundle_panel.py': ['Measure all Kristals'],
     }
@@ -28,6 +28,21 @@ def test_main_and_secondary_buttons_have_english_labels():
                  'Copier résultats pour ChatGPT', 'Transférer les Kristals']
     source = (ROOT / 'global_panel.py').read_text(encoding='utf-8') + (ROOT / 'gui.py').read_text(encoding='utf-8')
     assert all(label not in source for label in forbidden)
+
+
+def test_controlled_publication_keeps_local_prepare_separate_from_remote():
+    source = (ROOT / 'publication_panel.py').read_text(encoding='utf-8')
+    ast.parse(source)
+    for label in (
+        'Mettre dans le dossier public',
+        'Prévisualiser la copie privée',
+        'Copier vers kristal-private',
+        'Préparation locale uniquement — aucun commit, push ou upload GitHub.',
+    ):
+        assert label in source
+    assert 'command=self.prepare_public_direct' in source
+    assert 'command=self.preview_private_collection' in source
+    assert 'command=self.apply_private_collection' in source
 
 
 def test_chatgpt_report_headers_and_counts_are_english():
