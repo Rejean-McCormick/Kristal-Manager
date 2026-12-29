@@ -1,4 +1,7 @@
-"""Private GitHub federation: observed routing, baseline validation, local-only staging.
+"""GitHub federation: v1 historic collections or v2 isolated Kristals.
+
+Public repositories are read-only in this Manager path; private transfer and
+continuity controls are unchanged.
 
 Registry is operational metadata, never a host binding or a publication grant.
 Network operations are explicit reads/clones; no Git push, fetch/reset of existing
@@ -21,11 +24,15 @@ import time
 from .core import ManagerError
 from .publication_stage import _canonical, _hash, prepare_private_collection
 from .private_collection_sync import GITHUB, plan_private_sync, apply_private_sync
+from .publication_continuity import assert_continuity
 
 OWNER = 'Rejean-McCormick'
 SOURCE = OWNER + '/kristal-public'
 REVISION = 'e1ff7897d6db591e0bde1a3311ad34a5fd91d4d5'
 FORMAT = 'koa.manager.github-federation-registry/1.0'
+FORMAT_V2 = 'koa.manager.github-federation-registry/2.0'
+SHA = re.compile(r'^sha256:[0-9a-f]{64}$')
+SLUG = re.compile(r'^[a-z0-9][a-z0-9-]*$')
 GROUPS = {
     'formal-sciences': 2, 'physical-sciences': 1, 'space-sciences': 2,
     'earth-sciences': 6, 'climate-water-risk': 7, 'life-sciences': 10,
@@ -54,7 +61,25 @@ def now():
 
 
 def default_registry():
-    return Path(os.environ.get('LOCALAPPDATA', str(Path.home()))) / 'Kristal/github-federation/registry.json'
+    base = Path(os.environ.get('LOCALAPPDATA', str(Path.home()))) / 'Kristal/github-federation'
+    marker=base/'active-registry.json'
+    if not marker.exists() and not marker.is_symlink():
+        return base/'registry.json'
+    # An explicit activation marker, not the existence of a v2 candidate, is
+    # required for cutover. Invalid markers fail closed (no silent v1 fallback).
+    marker=_safe(marker);_outside_git(marker)
+    value=_read(marker)
+    if (set(value)!={'format','registry','registry_digest'}
+            or value.get('format')!='koa.manager.github-federation-active/1.0'
+            or not isinstance(value.get('registry'),str)):
+        fail('Pointeur de registre actif invalide')
+    target=_safe(Path(value['registry']))
+    if target!=_safe(base/'registry-v2.json'):
+        fail('Pointeur de registre actif hors du chemin v2 attendu')
+    data=load_registry(target)
+    if data.get('format')!=FORMAT_V2 or data.get('registry_digest')!=value.get('registry_digest'):
+        fail('Empreinte du registre v2 actif différente du pointeur')
+    return target
 
 
 def default_clones():
@@ -85,7 +110,14 @@ def _read(path):
     p = _safe(path)
     if not p.is_file() or p.stat().st_size > 16 * 1024 * 1024:
         fail('JSON absent ou trop volumineux : ' + str(p))
-    value = json.loads(p.read_text(encoding='utf-8-sig'))
+    def unique(pairs):
+        result = {}
+        for key, item in pairs:
+            if key in result:
+                fail('Clé JSON dupliquée dans le registre')
+            result[key] = item
+        return result
+    value = json.loads(p.read_text(encoding='utf-8-sig'), object_pairs_hook=unique)
     if not isinstance(value, dict):
         fail('Objet JSON attendu : ' + str(p))
     return value
@@ -163,14 +195,66 @@ def _git(p, *args):
     return _run(['git', '-C', str(p), *args])
 
 
-def _private_remote(name):
+def _remote(name, visibility):
+    """Observe (never change) actual visibility and identity on GitHub."""
+    if visibility not in ('private', 'public') or not isinstance(name, str) or not SLUG.fullmatch(name):
+        fail('Nom ou visibilité de dépôt invalide')
     full = OWNER + '/' + name
     data = json.loads(_run(['gh', 'api', '--method', 'GET', 'repos/' + full, '--hostname', 'github.com']))
     if (str(data.get('full_name', '')).casefold() != full.casefold()
-            or data.get('private') is not True or data.get('visibility') != 'private'
+            or data.get('private') is not (visibility == 'private')
+            or data.get('visibility') != visibility
             or data.get('default_branch') != 'main'):
-        fail('Dépôt non privé, identité ou branche inattendue : ' + full)
+        fail('Dépôt : visibilité, identité ou branche inattendue : ' + full)
     return data
+
+
+def _private_remote(name):
+    return _remote(name, 'private')
+
+
+def registry_visibility(data, repository):
+    """Read declared expectation, never a grant or proof of remote visibility."""
+    if repository not in data.get('repositories', {}):
+        fail('Dépôt hors registre : ' + str(repository))
+    if data.get('format') == FORMAT:
+        return 'private'
+    if data.get('format') != FORMAT_V2:
+        fail('Format de registre inconnu')
+    value = data['repositories'][repository].get('visibility')
+    if value not in ('public', 'private'):
+        fail('Visibilité de registre invalide')
+    return value
+
+
+def _registry_remote(data, repository):
+    visibility = registry_visibility(data, repository)
+    return (_private_remote(repository) if visibility == 'private'
+            else _remote(repository, visibility))
+
+
+def require_private_route(data, repository):
+    if registry_visibility(data, repository) != 'private':
+        fail('Dépôt public : parcours privé interdit. Qualification et publication publique séparées requises : ' + repository)
+    active_path=default_registry()
+    if active_path.name!='registry-v2.json':
+        if data.get('format')==FORMAT_V2:
+            fail('Registre v2 candidat : activation explicite requise avant toute copie ou publication')
+        return
+    active=load_registry(active_path)
+    if data.get('format')==FORMAT_V2:
+        if data.get('registry_digest')!=active['registry_digest']:
+            fail('Registre v2 non actif ou modifié')
+        return
+    # Do not resume work against retired grouped hosts. An autonomous v1
+    # journal may resume only if its route remains the same private host with
+    # the same identities in active v2 (notably the already-local K-Money SHA).
+    old=data['repositories'][repository]['members']
+    fresh=active['repositories'].get(repository,{}).get('members',{})
+    if (not repository.startswith('kristal-') or len(old)!=1 or set(old)!=set(fresh)
+            or any(old[s]['state_ref']!=fresh[s]['state_ref'] for s in old)
+            or registry_visibility(active,repository)!='private'):
+        fail('Route v1 retirée ou non privée dans le registre v2 actif : ' + repository)
 
 
 def _remote_head(name):
@@ -228,7 +312,63 @@ def _expected_members(name, rows, all_rows):
         fail('Kristal autonome dans une collection : ' + name)
 
 
+def _v2_registry(data):
+    """A v2 migration is a complete, bijective routing table for the same 127 IDs.
+    Anchors are observed committed migration bytes, not stale 2026-archive trees.
+    Registry integrity is distinct from proof that the real GitHub ACL is unchanged.
+    """
+    src, _ = source()
+    expected = {'kristal-' + slug for slug in src}
+    required = {'format','owner','source_repository','source_revision','created_at','remote_checked',
+                'parent_registry_digest','repositories','registry_digest'}
+    if (not isinstance(data, dict) or set(data) != required
+            or data.get('format') != FORMAT_V2 or data.get('owner') != OWNER
+            or data.get('source_repository') != SOURCE or data.get('source_revision') != REVISION
+            or type(data.get('remote_checked')) is not bool or data.get('remote_checked') is not True
+            or not isinstance(data.get('created_at'), str) or not data['created_at']
+            or not isinstance(data.get('parent_registry_digest'), str)
+            or not SHA.fullmatch(data['parent_registry_digest'])
+            or not isinstance(data.get('repositories'), dict)
+            or set(data['repositories']) != expected):
+        fail('Registre individuel v2 incomplet ou incompatible')
+    if data.get('registry_digest') != _hash(_canonical({k:v for k,v in data.items() if k!='registry_digest'})):
+        fail('Empreinte du registre incorrecte')
+    for name, record in data['repositories'].items():
+        slug = name[len('kristal-'):]
+        keys = {'baseline_commit','visibility','members'}
+        if (not isinstance(record, dict) or not keys <= set(record)
+                or set(record) - keys - {'provenance','categories'}
+                or not isinstance(record.get('baseline_commit'), str)
+                or not OID.fullmatch(record['baseline_commit'])
+                or record.get('visibility') not in ('private','public')
+                or not isinstance(record.get('members'),dict) or set(record['members']) != {slug}):
+            fail('Route individuelle invalide : ' + name)
+        member = record['members'][slug]
+        if (not isinstance(member,dict) or set(member) != {'tree','state_ref','surface_digest'}
+                or not isinstance(member.get('tree'),str) or not OID.fullmatch(member['tree'])
+                or member.get('state_ref') != src[slug]['state_ref']
+                or not isinstance(member.get('surface_digest'),str)
+                or not SHA.fullmatch(member['surface_digest'])):
+            fail('Identité ou ancre du membre invalide : ' + slug)
+        if 'provenance' in record:
+            prov = record['provenance']
+            valid_sources = {OWNER+'/'+n for n in REPOS}
+            if (not isinstance(prov,dict) or set(prov) != {'repository','commit'}
+                    or not isinstance(prov.get('repository'),str) or prov['repository'] not in valid_sources
+                    or not isinstance(prov.get('commit'),str) or not OID.fullmatch(prov['commit'])):
+                fail('Provenance de migration invalide : ' + slug)
+        if 'categories' in record:
+            categories = record['categories']
+            if (not isinstance(categories,list)
+                    or not all(isinstance(c,str) and SLUG.fullmatch(c) for c in categories)
+                    or categories != sorted(set(categories))):
+                fail('Catégories invalides : ' + slug)
+    return data
+
+
 def _validate_registry(data):
+    if data.get('format') == FORMAT_V2:
+        return _v2_registry(data)
     src, trees = source()
     if (data.get('format') != FORMAT or data.get('source_repository') != SOURCE
             or data.get('source_revision') != REVISION or set(data.get('repositories', {})) != set(REPOS)):
@@ -336,9 +476,11 @@ def audit(clones, registry, *, remote=False, progress=None, delay=3):
     result = []
     for i, (name, rec) in enumerate(data['repositories'].items(), 1):
         if progress:
-            progress(f'{i}/45 : {name}')
+            progress(f"{i}/{len(data['repositories'])} : {name}")
         entry = {'repository': name, 'members': sorted(rec['members']), 'baseline': rec['baseline_commit'],
-                 'qualification': 'NOT_EVALUATED', 'remote_visibility': 'NOT_CHECKED'}
+                 'qualification': 'NOT_EVALUATED', 'remote_visibility': 'NOT_CHECKED',
+                 'registered_visibility': registry_visibility(data, name),
+                 'categories': rec.get('categories', [name[9:]] if name.startswith('kristals-') else [])}
         try:
             p, head = _checkout(root, name)
             rows, trees = _committed(p, head)
@@ -354,11 +496,11 @@ def audit(clones, registry, *, remote=False, progress=None, delay=3):
             entry.update(status='BLOCKED', reason=str(e))
         if remote:
             # Stop the batch on any remote refusal, so rate limiting is respected.
-            _private_remote(name)
+            _registry_remote(data, name)
             remote_head = _remote_head(name)
-            entry.update(remote_visibility='PRIVATE_CHECKED', remote_head=remote_head,
+            entry.update(remote_visibility=registry_visibility(data, name).upper()+'_CHECKED', remote_head=remote_head,
                          remote_matches_local=remote_head == entry.get('head'))
-            if i < len(REPOS):
+            if i < len(data['repositories']):
                 time.sleep(delay)
         result.append(entry)
     return {'status': 'OBSERVATIONS_ONLY', 'repositories': result,
@@ -368,6 +510,8 @@ def audit(clones, registry, *, remote=False, progress=None, delay=3):
 def stage(registry, locals_root, kit, output, slugs, *, write=False):
     groups = route(registry, slugs)
     data = load_registry(registry)
+    for name in groups:
+        require_private_route(data, name)
     src_root, out = _safe(locals_root), _safe(output)
     _outside_git(out)
     if out.exists() or out.is_relative_to(src_root) or src_root.is_relative_to(out):
@@ -396,9 +540,10 @@ def local_sync(registry, clones, candidate, repository, slugs, *, token=None, ap
     groups = route(registry, slugs)
     if set(groups) != {repository}:
         fail('La sélection ne correspond pas à ce dépôt du registre')
+    data = load_registry(registry)
+    require_private_route(data, repository)
     root = _safe(clones)
     checkout, head = _checkout(root, repository)
-    data = load_registry(registry)
     rows, _ = _committed(checkout, head)
     members = data['repositories'][repository]['members']
     if set(rows) != set(members) or any(rows[s]['state_ref'] != members[s]['state_ref'] for s in rows):
@@ -419,6 +564,7 @@ def local_sync(registry, clones, candidate, repository, slugs, *, token=None, ap
     if apply:
         if not token or token != plan['plan_token']:
             fail('Jeton de prévisualisation absent ou périmé')
+        assert_continuity(plan['publication_continuity'])
         _private_remote(repository)
         if _remote_head(repository) != head:
             fail('HEAD distant différent : examiner avant la copie')
@@ -446,12 +592,12 @@ def add_parser(parser):
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--write', action='store_true')
     p = sub.add_parser('sync-local')
-    p.add_argument('--repository', choices=list(REPOS), required=True)
+    p.add_argument('--repository', required=True, help='Dépôt du registre chargé; contrôle strict lors du routage')
     p.add_argument('--candidate', type=Path, required=True)
     p.add_argument('--slug', action='append', required=True)
     p.add_argument('--apply', action='store_true')
     p.add_argument('--plan-token')
-    p.add_argument('--allow-retire-selected', action='store_true')
+    p.add_argument('--allow-retire-selected', action='store_true', help='Ancien paramètre conservé; ne déverrouille pas la continuité.')
 
 
 def dispatch(args):

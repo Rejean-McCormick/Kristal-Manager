@@ -1,4 +1,4 @@
-"""Tk panel for the explicit private federation workflow."""
+"""Tk panel for both routing generations; public targets remain read-only."""
 from pathlib import Path
 from queue import Queue, Empty
 from threading import Thread
@@ -12,7 +12,7 @@ from . import github_federation as fed
 class FederationPanel(tk.Toplevel):
     def __init__(self, owner, locals_root):
         super().__init__(owner)
-        self.title('Kristal Manager — Fédération GitHub privée')
+        self.title('Kristal Manager — Fédération GitHub')
         self.geometry('1140x750')
         self.minsize(800, 550)
         self.locals_root = Path(locals_root)
@@ -32,7 +32,7 @@ class FederationPanel(tk.Toplevel):
     def layout(self):
         page = ttk.Frame(self, padding=12)
         page.pack(fill='both', expand=True)
-        ttk.Label(page, text='Fédération GitHub · 45 dépôts · 127 Kristals',
+        ttk.Label(page, text='Fédération GitHub · registre v1 ou v2',
                   font=('Segoe UI', 16, 'bold')).pack(anchor='w')
         for label, var in [('Registre local', self.registry), ('Racine des clones', self.clones)]:
             row = ttk.Frame(page); row.pack(fill='x', pady=3)
@@ -49,10 +49,10 @@ class FederationPanel(tk.Toplevel):
             b.pack(side='left', padx=(0, 5)); self.buttons.append(b)
         ttk.Label(page, textvariable=self.status, wraplength=1080).pack(anchor='w', pady=5)
         area = ttk.Frame(page); area.pack(fill='both', expand=True)
-        columns = ('repo','members','state','dirty','bootstrap','remote')
+        columns = ('repo','members','visibility','state','dirty','bootstrap','remote')
         self.table = ttk.Treeview(area, columns=columns, show='headings', selectmode='extended')
-        for key, label, width in zip(columns, ['Dépôt','Kristals','État Git','Modifié','Bootstrap fichiers','GitHub'],
-                                      [240, 220, 175, 75, 120, 130]):
+        for key, label, width in zip(columns, ['Dépôt','Kristals','Visibilité registre','État Git','Modifié','Bootstrap fichiers','GitHub'],
+                                      [210, 180, 130, 160, 75, 120, 130]):
             self.table.heading(key, text=label)
             self.table.column(key, width=width, stretch=key in ('repo','members'))
         y = ttk.Scrollbar(area, orient='vertical', command=self.table.yview)
@@ -64,7 +64,7 @@ class FederationPanel(tk.Toplevel):
         self.detail = tk.Text(page, height=7, wrap='word', state='disabled')
         self.detail.pack(fill='x', pady=6)
         self.table.bind('<<TreeviewSelect>>', self.details)
-        ttk.Label(page, text='Sélectionner des dépôts pour préparer leurs membres ; une copie dans un clone exige les manifestes Bootstrap et une prévisualisation. Aucun push.', wraplength=1090).pack(anchor='w')
+        ttk.Label(page, text='Sélectionner des dépôts privés pour préparer leurs membres. Dépôts publics : observation uniquement. Bootstrap et prévisualisation requis. Aucun push.', wraplength=1090).pack(anchor='w')
         self.rows = {}
 
     def paths(self):
@@ -103,7 +103,7 @@ class FederationPanel(tk.Toplevel):
                     self.rows = {r['repository']: r for r in data['repositories']}
                     self.table.delete(*self.table.get_children())
                     for name, r in self.rows.items():
-                        self.table.insert('', 'end', iid=name, values=(name, ', '.join(r['members']),
+                        self.table.insert('', 'end', iid=name, values=(name, ', '.join(r['members']),r['registered_visibility'],
                             r['status'], str(r.get('dirty','?')), str(r.get('bootstrap_files_present','?')),
                             r['remote_visibility']))
                     self.status.set(f"{len(self.rows)} dépôts observés ; {data['blocked']} bloqués. Qualification non évaluée.")
@@ -132,13 +132,13 @@ class FederationPanel(tk.Toplevel):
         if r.exists():
             messagebox.showinfo('Registre existant', 'Aucun remplacement automatique. Utiliser Actualiser.', parent=self)
             return
-        if not messagebox.askyesno('Initialisation', 'Vérifier les 45 dépôts privés sur GitHub et cloner uniquement les absents ? Aucun push. Les clones présents ne seront pas modifiés.', parent=self):
+        if not messagebox.askyesno('Initialisation', 'Initialisation historique v1 : vérifier les 45 dépôts privés et cloner les absents ? La migration v2 se fait avec le pack séparé. Aucun push.', parent=self):
             return
         self.begin(lambda: fed.bootstrap(c, r, clone=True, progress=self.progress), 'Initialisation…')
 
     def observe(self, remote):
         c, r = self.paths()
-        if remote and not messagebox.askyesno('Contrôle distant', 'Lire les métadonnées GitHub des 45 dépôts ? Aucun changement distant.', parent=self):
+        if remote and not messagebox.askyesno('Contrôle distant', 'Lire les métadonnées GitHub des dépôts du registre chargé ? Aucun changement distant.', parent=self):
             return
         self.begin(lambda: fed.audit(c, r, remote=remote, progress=self.progress), 'Observation…')
 

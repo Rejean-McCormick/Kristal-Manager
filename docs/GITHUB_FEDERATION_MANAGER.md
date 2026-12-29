@@ -1,5 +1,7 @@
 # Fédération GitHub privée — mise à jour Manager 2026-12-18 (candidate r1)
 
+> **Extension de continuité proposée (28 décembre 2026)** : [contrôle de continuité privée](PRIVATE_PUBLICATION_CONTINUITY.md). Les plans comparent les surfaces avec les objets Git du commit de base et bloquent tout changement de profil ou retrait de fichiers, même si l’ancien paramètre `--allow-retire-selected` est fourni. Une migration intentionnelle exige une autorité indépendante distincte; le registre et les observations ne sont pas des qualifications.
+
 ## Périmètre
 
 23 collections thématiques (105 membres) + 22 dépôts autonomes (22 membres) =
@@ -83,8 +85,7 @@ py -3 -m kristal_manager github-federation sync-local --repository kristal-ai --
 
 La prévisualisation retourne un jeton et les fichiers à copier ou retirer.
 Le bouton Appliquer ou le même appel CLI avec `--apply --plan-token JETON`
-exige le jeton exact; les retraits exigent une autorisation explicite
-(`--allow-retire-selected`). Le moteur historique de copie vérifie la
+exige le jeton exact. Avec l'extension de continuité, tout retrait et tout changement de profil sont bloqués; l'ancien paramètre `--allow-retire-selected` n'autorise plus une migration. Le moteur historique de copie vérifie la
 cohérence des fichiers de surface et de l'index, préserve les membres non
 sélectionnés et produit une sauvegarde avec reçu de restauration. La pose
 vérifie aussi que le dépôt est encore privé et que le HEAD local correspond à

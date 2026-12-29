@@ -141,17 +141,23 @@ d'autres hôtes à une publication publique. Préserver les fichiers existants.
     }
 
 
-def host_ready(p,head,baseline,name):
-    if head==baseline:
-        if (p/'.kristal').exists():
-            fail('Fichiers hôtes non commités ou inattendus : '+name)
-        return False
-    chain=fed._git(p,'rev-list','--first-parent','--reverse',baseline+'..'+head).splitlines()
-    if not chain or fed._git(p,'rev-list','--parents','-n','1',chain[0]).split()!=[chain[0],baseline]:
-        fail('Lignée de migration inattendue : '+name)
-    changes=fed._git(p,'diff-tree','--no-commit-id','--name-status','-r','--no-renames',baseline,chain[0]).splitlines()
-    if set(changes)!={'A\t'+f for f in HOST_FILES} or len(changes)!=4:
-        fail('Premier commit d’adoption Bootstrap attendu avant toute documentation : '+name)
+def host_ready(p,head,baseline,name,*,individual=False):
+    # v2 baselines already integrate Bootstrap-managed host files from the
+    # migration root commit. v1 continues to require the old adoption lineage.
+    if individual:
+        if head!=baseline:
+            fed._git(p,'merge-base','--is-ancestor',baseline,head)
+    else:
+        if head==baseline:
+            if (p/'.kristal').exists():
+                fail('Fichiers hôtes non commités ou inattendus : '+name)
+            return False
+        chain=fed._git(p,'rev-list','--first-parent','--reverse',baseline+'..'+head).splitlines()
+        if not chain or fed._git(p,'rev-list','--parents','-n','1',chain[0]).split()!=[chain[0],baseline]:
+            fail('Lignée de migration inattendue : '+name)
+        changes=fed._git(p,'diff-tree','--no-commit-id','--name-status','-r','--no-renames',baseline,chain[0]).splitlines()
+        if set(changes)!={'A\t'+f for f in HOST_FILES} or len(changes)!=4:
+            fail('Premier commit d’adoption Bootstrap attendu avant toute documentation : '+name)
     _private_checkout(p,expected_repository=fed.OWNER+'/'+name)
     ledger=fed._read(p/'.kristal/bootstrap-state.json')
     if ledger.get('artifact_type')!='kristal_bootstrap_state' or set(ledger.get('managed_files',{}))!=HOST_FILES-{'.kristal/bootstrap-state.json'}:
@@ -166,13 +172,15 @@ def host_ready(p,head,baseline,name):
         fail('Ledger et node_id divergent : '+name)
     return True
 
-
 def build(registry,clones,only=None,progress=lambda s:None):
     registry=fed._safe(registry);clones=fed._safe(clones)
     data=fed.load_registry(registry)
     names=list(only) if only is not None else list(data['repositories'])
     if not names or len(set(names))!=len(names) or not set(names)<=set(data['repositories']):
         fail('Sélection de dépôts valide requise')
+    if data.get('format')==fed.FORMAT_V2:
+        for name in names:
+            fed.require_private_route(data,name)
     record={'format':FORMAT,'registry':str(registry),'registry_digest':data['registry_digest'],
             'clones':str(clones),'repositories':{}}
     payload={}
@@ -185,7 +193,7 @@ def build(registry,clones,only=None,progress=lambda s:None):
         rows,trees=fed._committed(p,head)
         if set(rows)!=set(rec['members']) or any(rows[s]['state_ref']!=rec['members'][s]['state_ref'] for s in rows):
             fail('Identités divergentes du registre : '+name)
-        ready=host_ready(p,head,rec['baseline_commit'],name)
+        ready=host_ready(p,head,rec['baseline_commit'],name,individual=data.get('format')==fed.FORMAT_V2)
         if not ready and any(trees[s]!=rec['members'][s]['tree'] or rows[s]['surface_digest']!=rec['members'][s]['surface_digest'] for s in rows):
             fail('Baseline de migration divergente : '+name)
         paths={};payload[name]={}
@@ -284,7 +292,7 @@ def main(argv=None):
     a.add_argument('--registry',type=Path,default=fed.default_registry())
     a.add_argument('--clones',type=Path,default=fed.default_clones())
     a.add_argument('--out',type=Path,required=True)
-    a.add_argument('--only',choices=list(fed.REPOS),action='append')
+    a.add_argument('--only',action='append',help='Dépôt privé du registre chargé')
     a=sub.add_parser('apply')
     a.add_argument('--plan',type=Path,required=True)
     a.add_argument('--confirm-digest',required=True)

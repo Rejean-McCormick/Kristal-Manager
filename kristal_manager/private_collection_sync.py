@@ -12,11 +12,13 @@ import os
 from pathlib import Path, PurePosixPath
 import re
 import shutil
+import stat
 import subprocess
 import uuid
 
 from .core import ManagerError
 from .publication_stage import _canonical, _hash, SLUG, POLICY
+from .publication_continuity import inspect_staged_transition, assert_continuity
 
 SHA = re.compile(r'^sha256:[0-9a-f]{64}$')
 GITHUB = re.compile(r'^(?:https://github\.com/|git@github\.com:|ssh://git@github\.com/)([\w.-]+/[\w.-]+?)(?:\.git)?/?$', re.I)
@@ -64,15 +66,20 @@ def _sha(path):
     return 'sha256:'+h.hexdigest()
 
 
+def _link(path):
+    return path.is_symlink() or bool(getattr(path.lstat(),'st_file_attributes',0) &
+                                     getattr(stat,'FILE_ATTRIBUTE_REPARSE_POINT',0)) if path.exists() or path.is_symlink() else False
+
+
 def _files(root):
-    if root.is_symlink() or not root.is_dir():
+    if _link(root) or not root.is_dir():
         _err('Dossier inexistant ou symbolique : ' + root.name)
     found=set()
     for base, dirs, files in os.walk(root, followlinks=False):
         for name in dirs+files:
             f=Path(base)/name
-            if f.is_symlink():
-                _err('Lien symbolique interdit : ' + name)
+            if _link(f):
+                _err('Lien symbolique ou jonction interdit : ' + name)
         for name in files:
             relative=(Path(base)/name).relative_to(root).as_posix()
             _rel(relative)
@@ -271,7 +278,13 @@ def plan_private_sync(*, candidate: Path, checkout: Path, slugs: list[str], expe
         remove=sorted(oldfiles-newfiles)
         projects.append({'slug':slug,'mode':'UPDATE' if old else 'ADD',
                          'copy_or_update':changes,'retire_selected_only':remove})
-    fingerprint={'candidate_index_sha':_sha(candidate/'kristals/index.json'),
+    # The validated working copy is not itself the observed base. Verify exact Git
+    # objects, then bind the observation to the plan; no profile/retire override.
+    continuity=inspect_staged_transition(checkout,candidate,base_commit=head,slugs=slugs,
+                                        repository=GITHUB.fullmatch(origin).group(1))
+    candidate_manifest_sha={slug:_sha(candidate/'kristals'/slug/'.kristal/sync-manifest.json')
+                            for slug in sorted(selected)}
+    fingerprint={'publication_continuity_digest':continuity['digest'],'candidate_manifest_sha':candidate_manifest_sha,'candidate_index_sha':_sha(candidate/'kristals/index.json'),
                  'previous_index_sha':_sha(folder/'index.json') if (folder/'index.json').is_file() else None,
                  'git_HEAD':head,'origin':origin,
                  'slugs':sorted(selected),'projects':projects,'new_index_digest':next_index['index_digest']}
@@ -281,7 +294,8 @@ def plan_private_sync(*, candidate: Path, checkout: Path, slugs: list[str], expe
             'preserved_count':len(existing.keys()-selected),'merged_count':len(rows),
             'projects':projects,'retire_count':sum(len(p['retire_selected_only']) for p in projects),
             'index_digest':next_index['index_digest'],
-            'plan_token':token,'_next_index':next_index,
+            'plan_token':token,'_next_index':next_index,'publication_continuity':continuity,
+            'candidate_manifest_sha':candidate_manifest_sha,
             'git_add':False,'git_commit':False,'git_push':False,'public_write':False,
             'remote_visibility_verified':False,
             'warning':'Private visibility declared locally only: confirm GitHub ACLs before manual synchronization.'}
@@ -291,8 +305,8 @@ def apply_private_sync(*,candidate:Path,checkout:Path,slugs:list[str],expected_t
     plan=plan_private_sync(candidate=candidate,checkout=checkout,slugs=slugs,expected_repository=expected_repository)
     if not expected_token or expected_token!=plan['plan_token']:
         _err('Prévisualisation périmée ; relancer la simulation avant toute écriture')
-    if plan['retire_count'] and not allow_retire:
-        _err('Des fichiers obsolètes seraient retirés des membres sélectionnés : consentement explicite requis')
+    # Old allow_retire remains a compatible argument, NOT an authority.
+    assert_continuity(plan['publication_continuity'])
     checkout=Path(plan['checkout']);candidate=Path(plan['candidate'])
     backuproot=checkout.parent/'KRISTAL-PRIVATE-SYNC-BACKUPS'
     if backuproot.exists() and (backuproot.is_symlink() or not backuproot.is_dir()):
@@ -308,8 +322,17 @@ def apply_private_sync(*,candidate:Path,checkout:Path,slugs:list[str],expected_t
     try:
         (batch/'incoming').mkdir();(batch/'before').mkdir()
         for slug in plan['slugs']:
-            shutil.copytree(candidate/'kristals'/slug,batch/'incoming'/slug,symlinks=False)
-        # Full validation still covers the candidate and copy (all paths already verified at plan time).
+            shutil.copytree(candidate/'kristals'/slug,batch/'incoming'/slug,symlinks=True)
+        # Guard against a concurrently rewritten candidate after the plan was bound.
+        # Every selected copied octet and the destination index are compared again.
+        for member in plan['publication_continuity']['members']:
+            slug=member['slug']; copy=batch/'incoming'/slug
+            want={x['path']:x['sha256'] for x in member['candidate']['files']}
+            want['.kristal/sync-manifest.json']=plan['candidate_manifest_sha'][slug]
+            if _files(copy)!=set(want) or any(_sha(copy/name)!=dig for name,dig in want.items()):
+                _err('Candidat modifié pendant la préparation; aucune copie dans le clone.')
+        if plan_private_sync(candidate=candidate,checkout=checkout,slugs=slugs,expected_repository=expected_repository)['plan_token']!=expected_token:
+            _err('Base ou candidat modifié avant la copie; aucune copie dans le clone.')
         idx=plan['_next_index']
         (batch/'next-index.json').write_text(json.dumps(idx,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
         if had_index:
@@ -329,6 +352,7 @@ def apply_private_sync(*,candidate:Path,checkout:Path,slugs:list[str],expected_t
         receipt={'format':'kristal.private-local-sync-receipt/1.0',
                  'status':'COPIED_LOCAL_ONLY','checkout':str(checkout),'slugs':plan['slugs'],
                  'plan_token':plan['plan_token'],'index_digest':idx['index_digest'],
+                 'publication_continuity':plan['publication_continuity'],
                  'git_head_before':_git(checkout,'rev-parse','HEAD'),
                  'old_index_present':had_index,'old_index_sha256':_sha(before_index) if before_index else None,
                  'new_index_sha256':_sha(indexdest),
@@ -340,6 +364,7 @@ def apply_private_sync(*,candidate:Path,checkout:Path,slugs:list[str],expected_t
         return {'status':'COPIED_LOCAL_ONLY','selected_count':len(plan['slugs']),
                 'preserved_count':plan['preserved_count'],'checkout':str(checkout),
                 'backup_receipt':str(batch/'receipt.json'),'projects':plan['projects'],
+                'publication_continuity':plan['publication_continuity'],
                 'git_add':False,'git_commit':False,'git_push':False,'public_write':False,
                 'next':'Inspecter GitHub Desktop ; vérifier ACL privées ; commit et synchronisation manuels.'}
     except Exception:
