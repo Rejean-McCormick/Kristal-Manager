@@ -43,13 +43,13 @@ from .editorial_decisions import (load_decisions, current_editorial_state,
 from .workspace_tools import (category_of, classification_of, arketype_of, usage_profile_of,
                               is_historical, plan_rename, apply_rename, export_workspace)
 
-BG = '#f5f8f8'
-TEXT = '#243e3c'
-BRAND = '#1E6864'  # Official Kristal brand color
-BRAND_DARK = '#155451'
-BRAND_TINT = '#eaf3f0'
+BG = '#ECECEA'
+TEXT = '#212728'
+BRAND = '#1E6864'
+BRAND_DARK = '#195B57'
+BRAND_TINT = '#FAFAF8'
 TEAL = BRAND
-SUB = '#506865'
+SUB = '#555F61'
 
 
 def display_state_id(state_ref: str | None) -> str:
