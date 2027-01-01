@@ -23,7 +23,7 @@ DEFAULTS = {
     'kit': r'C:\mycode\Kristal\Kristal-Authoring-Kit',
     'framework': r'C:\mycode\Kristal\Kristal-Framework',
     'kristaldiag': r'C:\mycode\Kristal\KristalDiag',
-    'koadiag': r'C:\mycode\kOA_Digital_Ecosystem\kOADiag',
+    'koadiag': r'C:\mycode\kOA_Digital_Ecosystem\kOA-Diag',
     'c0': r'C:\mycode\kOA_Digital_Ecosystem\kOA_Digital_Ecosystem',
     'audit': r'C:\mycode\kOA-Digital-Ecosystem-GitHub-Audit',
     'arketype': r'C:\mycode\Kristal\Arketype',
